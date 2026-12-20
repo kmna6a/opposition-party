@@ -1,0 +1,2738 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>逆転の永田町 〜政権奪還作戦〜</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            background: radial-gradient(circle at 10% 10%, #ffffff 0%, #f0f7ff 45%, #e2eefb 100%);
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        /* 白基調の透明感・クリスタルグラスモーフィズムパネル */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 12px 32px -8px rgba(15, 45, 90, 0.10), 0 2px 6px -1px rgba(15, 45, 90, 0.04);
+        }
+        .glass-subcard {
+            background: rgba(248, 251, 255, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(186, 214, 247, 0.55);
+        }
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(226, 238, 251, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(56, 139, 224, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(56, 139, 224, 0.6);
+        }
+        @keyframes pulseFlash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.72; }
+        }
+        .breaking-badge {
+            animation: pulseFlash 2s infinite;
+        }
+        .cmd-card {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .cmd-card:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px -6px rgba(14, 116, 214, 0.18);
+            border-color: rgba(14, 116, 214, 0.5);
+        }
+        .cmd-card:active:not(:disabled) {
+            transform: translateY(0px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-600 selection:text-white relative">
+
+    <!-- 背景の爽やかな光のオーブ装飾 -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-28 -left-28 w-[30rem] h-[30rem] bg-sky-200/55 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/4 -right-24 w-[28rem] h-[28rem] bg-indigo-200/45 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-28 left-1/3 w-[32rem] h-[32rem] bg-amber-100/60 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- ==================== 1. タイトル＆シナリオ選択画面 ==================== -->
+    <div id="screen-title" class="relative z-10 min-h-screen flex flex-col justify-between p-4 sm:p-6 lg:p-8">
+        <div class="max-w-6xl mx-auto w-full my-auto space-y-6">
+            
+            <!-- タイトルロゴヘッダー -->
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                <div class="absolute -right-12 -top-12 w-56 h-56 bg-amber-300/25 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="absolute -left-12 -bottom-12 w-56 h-56 bg-sky-300/30 rounded-full blur-2xl pointer-events-none"></div>
+                
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-3.5 py-1 bg-sky-600 text-white rounded-full text-xs font-black tracking-wider shadow-sm">政治戦略シミュレーション</span>
+                        <span class="text-xs font-bold text-slate-600">月次判断・任期サイクル制（参院選3年・統一地方選4年・衆院選）</span>
+                    </div>
+                    <div class="text-xs font-black text-sky-700 flex items-center gap-1.5">
+                        <span>🏛️ 永田町・政権奪還作戦室</span>
+                    </div>
+                </div>
+                
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 leading-tight">
+                    逆転の永田町 <span class="block sm:inline text-2xl sm:text-3xl text-sky-600 mt-1 sm:mt-0">〜政権奪還作戦〜</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-600 mt-3 max-w-3xl leading-relaxed">
+                    歴史的惨敗を喫した野党第一党の「新代表」に就任し、不定期に巡ってくる<strong class="text-sky-700">参院選（3年任期）</strong>や<strong class="text-emerald-700">統一地方選（4年任期）</strong>で選挙区ごとの候補者擁立を制し、最終決戦の衆院選で<strong class="text-amber-600">過半数（233議席）奪還＝政権交代</strong>を目指せ。
+                </p>
+            </div>
+
+            <!-- STEP 1: シナリオ選択 -->
+            <div class="glass-panel rounded-3xl p-5 sm:p-6">
+                <div class="flex items-center gap-2 mb-3.5">
+                    <span class="bg-sky-600 text-white font-black text-xs px-3 py-1 rounded-lg">STEP 1</span>
+                    <h2 class="text-base sm:text-lg font-black text-slate-900">挑む歴史シナリオ（大敗野党・イメージカラー付）を選択</h2>
+                </div>
+                <div id="scenario-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    <!-- JSで動的生成 -->
+                </div>
+            </div>
+
+            <!-- STEP 2 & STEP 3 グリッド -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <!-- STEP 2: 新党首選択 -->
+                <div class="lg:col-span-2 glass-panel rounded-3xl p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-3.5 flex-wrap gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-amber-500 text-white font-black text-xs px-3 py-1 rounded-lg">STEP 2</span>
+                            <h2 class="text-base sm:text-lg font-black text-slate-900">新代表（党首）を選択</h2>
+                        </div>
+                        <span class="text-xs font-bold text-slate-500">※プレイ中も臨時代表選で交代可能</span>
+                    </div>
+                    <div id="leader-list" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <!-- JSで動的生成 -->
+                    </div>
+                </div>
+
+                <!-- STEP 3: 難易度モード選択 -->
+                <div class="glass-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-3.5">
+                            <span class="bg-rose-600 text-white font-black text-xs px-3 py-1 rounded-lg">STEP 3</span>
+                            <h2 class="text-base sm:text-lg font-black text-slate-900">政局難易度を選択</h2>
+                        </div>
+                        <div id="difficulty-list" class="space-y-2.5">
+                            <!-- JSで動的生成 -->
+                        </div>
+                    </div>
+
+                    <button id="btn-start-game" class="mt-5 w-full py-4 px-6 bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white font-black text-base sm:text-lg rounded-2xl shadow-lg shadow-sky-600/25 transition transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2">
+                        <span>🏛️ 党首就任・政権奪還へ出陣</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. メインゲーム画面 ==================== -->
+    <div id="screen-main-game" class="hidden relative z-10 min-h-screen flex flex-col pb-24 sm:pb-28">
+        
+        <!-- トップ・ステータスバー（白基調クリアグラスヘッダー・スマホ最適化） -->
+        <header class="glass-panel border-x-0 border-t-0 sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+                <!-- 時期・党名 -->
+                <div class="flex items-center justify-between lg:justify-start gap-2.5">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div id="ui-turn-badge" class="bg-sky-600 text-white font-black px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl text-center shadow-md shrink-0">
+                            <div class="text-[9px] sm:text-[10px] leading-none opacity-90">経過月数</div>
+                            <div class="text-sm sm:text-lg leading-tight"><span id="ui-turn">1</span><span class="text-[10px] sm:text-xs font-normal">/54ヶ月</span></div>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span id="ui-party-color-dot" class="w-3 h-3 rounded-full inline-block shadow-sm border border-white shrink-0" style="background-color: #0284c7;"></span>
+                                <h2 id="ui-scenario-title" class="text-sm sm:text-lg font-black text-slate-900 tracking-tight truncate">希望の党 再建編</h2>
+                                <span id="ui-leader-badge" class="text-[11px] sm:text-xs bg-sky-100 text-sky-900 border border-sky-200 px-2 py-0.5 rounded-lg font-bold">代表：玉木 雄一郎</span>
+                                <span id="ui-difficulty-badge" class="hidden sm:inline-block text-[11px] bg-amber-100 text-amber-900 border border-amber-200 px-2 py-0.5 rounded-lg font-bold">ふつう</span>
+                            </div>
+                            <div class="text-[11px] sm:text-xs text-slate-600 flex items-center gap-1.5 mt-0.5 flex-wrap">
+                                <span id="ui-date-label" class="font-black text-slate-800">2017年11月</span>
+                                <span class="text-slate-300">|</span>
+                                <span id="ui-next-election-label" class="text-sky-700 font-bold truncate">次回予定: 参院選</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="btn-header-return-title" class="px-3 py-2 bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-300 rounded-xl text-xs font-black transition cursor-pointer shrink-0 shadow-sm">
+                        🏠 タイトル
+                    </button>
+                </div>
+
+                <!-- 議席比較メーター（スマホは横並び5等分グリッドではみ出し防止） -->
+                <div class="grid grid-cols-5 items-center gap-1 sm:gap-3 glass-subcard px-2 sm:px-4 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl text-center">
+                    <div>
+                        <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold">衆院現有</div>
+                        <div id="ui-actual-seats-wrap" class="text-xs sm:text-base font-black text-sky-700 tabular-nums"><span id="ui-actual-seats">50</span><span class="hidden sm:inline text-[10px] font-normal text-slate-500 ml-0.5">議席</span></div>
+                    </div>
+                    <div class="border-l border-slate-200/80">
+                        <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold">参院現有</div>
+                        <div class="text-xs sm:text-base font-black text-emerald-700 tabular-nums"><span id="ui-upper-seats">12</span><span class="hidden sm:inline text-[10px] font-normal text-slate-500 ml-0.5">議席</span></div>
+                    </div>
+                    <div class="border-l border-slate-200/80">
+                        <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold">衆院予想</div>
+                        <div class="text-xs sm:text-lg font-black text-amber-600 tabular-nums"><span id="ui-est-seats">50</span><span class="text-[9px] sm:text-[10px] font-normal text-slate-500">/233</span></div>
+                    </div>
+                    <div class="border-l border-slate-200/80">
+                        <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold">与党衆院</div>
+                        <div class="text-xs sm:text-base font-black text-rose-600 tabular-nums"><span id="ui-ruling-seats">313</span><span class="hidden sm:inline text-[10px] font-normal text-slate-500 ml-0.5">議席</span></div>
+                    </div>
+                    <div class="border-l border-slate-200/80">
+                        <div class="text-[9px] sm:text-[10px] text-slate-500 font-bold">今月戦略</div>
+                        <div id="ui-ap-dots" class="flex items-center gap-1 mt-1 justify-center">
+                            <!-- JSで戦略ドット表示 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- メイン2カラムダッシュボード（左：党勢・グラフ入口 / 右：タイムライン） -->
+        <main class="max-w-7xl mx-auto w-full flex-1 p-3 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
+            
+            <!-- 左カラム：党勢パラメーター＆他野党関係（5カラム） -->
+            <div class="lg:col-span-5 space-y-4">
+                
+                <!-- 党首＆執行部カード（政党カラーアクセント付き） -->
+                <div id="ui-leader-card-box" class="glass-panel rounded-2xl p-4 sm:p-5 border-l-4" style="border-left-color: #0284c7;">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="ui-party-pill" class="px-2.5 py-0.5 rounded-full text-[11px] font-black text-white shadow-sm" style="background-color: #0284c7;">希望の党</span>
+                                <span class="text-xs font-bold text-slate-500">現在の党代表・執行部</span>
+                            </div>
+                            <h3 id="ui-leader-name" class="text-lg sm:text-xl font-black text-slate-900 mt-1">玉木 雄一郎</h3>
+                            <p id="ui-leader-title" class="text-xs font-bold text-slate-600">共同代表・現実路線派</p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
+                            <button id="btn-open-cabinet" class="px-3 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-300 rounded-xl text-xs font-black transition cursor-pointer shadow-sm">
+                                👔 執行部人事
+                            </button>
+                            <button id="btn-change-leader" class="px-3 py-2 bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-300 rounded-xl text-xs font-black transition cursor-pointer shadow-sm">
+                                🔄 臨時代表選
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-3 p-3 glass-subcard rounded-xl space-y-2">
+                        <div>
+                            <div class="text-xs font-black text-amber-700">★ 代表スキル：<span id="ui-skill-name">政策通の現実路線</span></div>
+                            <p id="ui-skill-desc" class="text-xs text-slate-700 mt-0.5 leading-relaxed">政策対案・議員立法の効果+35%</p>
+                        </div>
+                        <div id="ui-exec-summary" class="pt-2 border-t border-slate-200/80 grid grid-cols-2 gap-1.5 text-[11px]">
+                            <!-- JSで幹事長・政調会長・選対委員長・国対委員長を表示 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 衆参両院 勢力図グラフ（各政党イメージカラー反映＆別画面ボタン付き） -->
+                <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">🏛️ 衆参両院 議席勢力図</h3>
+                        <button id="btn-open-seats-modal" class="px-3 py-2 bg-sky-600 hover:bg-sky-500 active:scale-95 text-white rounded-xl text-[11px] sm:text-xs font-black transition cursor-pointer shadow-sm">
+                            📊 全政党名・詳細 ↗
+                        </button>
+                    </div>
+
+                    <!-- 衆議院グラフ -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span class="text-sky-800">衆議院 (全465)</span>
+                            <span id="graph-lower-summary" class="text-slate-600">わが党 50 / 他野党 78 / 与党 313</span>
+                        </div>
+                        <div id="graph-lower-bar" class="w-full h-6 bg-slate-200 rounded-full overflow-hidden flex relative border border-slate-300 cursor-pointer shadow-inner" title="クリックで全政党の詳細グラフを表示">
+                            <!-- JSで全政党セグメントを動的描画 -->
+                        </div>
+                    </div>
+
+                    <!-- 参議院グラフ -->
+                    <div>
+                        <div class="flex justify-between text-xs font-bold mb-1">
+                            <span class="text-emerald-800">参議院 (全248)</span>
+                            <span id="graph-upper-summary" class="text-slate-600">わが党 12 / 他野党 44 / 与党 135</span>
+                        </div>
+                        <div id="graph-upper-bar" class="w-full h-6 bg-slate-200 rounded-full overflow-hidden flex relative border border-slate-300 cursor-pointer shadow-inner" title="クリックで全政党の詳細グラフを表示">
+                            <!-- JSで全政党セグメントを動的描画 -->
+                        </div>
+                    </div>
+
+                    <div id="mini-party-legend" class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-bold text-slate-700 pt-1">
+                        <!-- JSで全政党の凡例（政党イメージカラー＋政党名）を動的描画 -->
+                    </div>
+                </div>
+
+                <!-- 他野党との関係値＆合流状況 -->
+                <div class="glass-panel rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">🤝 他野党との関係値・議席</h3>
+                        <span class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-0.5 rounded-lg border border-amber-200">友好75%以上で合流可</span>
+                    </div>
+                    <div id="other-parties-list" class="space-y-2.5">
+                        <!-- JSで動的生成 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右カラム：政局ニュース速報・タイムライン（7カラム） -->
+            <div class="lg:col-span-7 flex flex-col glass-panel rounded-2xl p-4 sm:p-5 min-h-[380px] sm:min-h-[540px]">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 bg-rose-600 text-white text-xs font-black rounded-md breaking-badge">LIVE</span>
+                        <h3 class="text-sm sm:text-lg font-black text-slate-900">永田町・政局タイムライン</h3>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button id="btn-undo" class="text-xs sm:text-sm px-3.5 py-2 bg-white hover:bg-slate-100 active:scale-95 text-slate-700 rounded-xl border border-slate-300 font-bold transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shadow-sm">
+                            ↩ 1手戻す
+                        </button>
+                    </div>
+                </div>
+
+                <div id="news-timeline" class="flex-1 overflow-y-auto space-y-2.5 sm:space-y-3 py-3 pr-1 max-h-[55vh] lg:max-h-none">
+                    <!-- JSでニュースカードを挿入 -->
+                </div>
+            </div>
+        </main>
+
+        <!-- 下部フローティング操作ドック（スマホ親指操作最適化バー） -->
+        <div class="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 w-[96%] max-w-4xl">
+            <div class="glass-panel rounded-2xl p-2 sm:p-3 flex items-center justify-between gap-2 sm:gap-3 border border-sky-200 shadow-2xl">
+                <button id="btn-open-strategy-main" class="flex-1 py-3.5 sm:py-4 px-3 sm:px-6 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 hover:from-amber-400 hover:to-orange-400 active:scale-[0.98] text-white font-black text-xs sm:text-base rounded-xl shadow-md transition cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2">
+                    <span>⚡ 今月の戦略</span>
+                    <span id="ui-ap-text" class="px-2 py-0.5 bg-white/95 text-amber-800 rounded-lg text-[11px] sm:text-xs font-black shadow-sm">残り2/2回</span>
+                </button>
+                <button id="btn-next-turn-header" class="flex-1 py-3.5 sm:py-4 px-3 sm:px-6 bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 active:scale-[0.98] text-white font-black text-xs sm:text-base rounded-xl shadow-md transition cursor-pointer flex items-center justify-center gap-1.5 sm:gap-2">
+                    <span>📅 翌月へ進む ▶</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2B. 全政党・衆参議席分布 詳細グラフモーダル（別画面） ==================== -->
+    <div id="modal-seats-chart" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel border-2 border-sky-300 rounded-3xl max-w-3xl w-full p-5 sm:p-6 space-y-5 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div>
+                    <span class="px-2.5 py-0.5 bg-sky-100 text-sky-800 border border-sky-200 text-xs font-black rounded">国会勢力データ</span>
+                    <h3 class="text-lg sm:text-xl font-black text-slate-900 mt-1">📊 衆議院・参議院 全政党別 議席分布グラフ</h3>
+                </div>
+                <button id="btn-close-seats-modal" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-sm font-black border border-slate-300 cursor-pointer">
+                    ✕ 閉じる
+                </button>
+            </div>
+
+            <div class="space-y-5 overflow-y-auto pr-1 flex-1">
+                <!-- 衆議院 全政党グラフ -->
+                <div class="glass-subcard rounded-2xl p-4 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h4 class="text-sm sm:text-base font-black text-sky-800">🏛️ 衆議院 政党別議席（定数 465 / 過半数 233）</h4>
+                        <span class="text-xs font-bold text-slate-500">黒線＝過半数ライン</span>
+                    </div>
+                    <div id="modal-lower-bar" class="w-full h-9 bg-slate-200 rounded-xl overflow-hidden flex relative border border-slate-300">
+                        <!-- JSで全政党セグメント生成 -->
+                    </div>
+                    <div id="modal-lower-party-cards" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
+                        <!-- JSで全政党の議席カード生成 -->
+                    </div>
+                </div>
+
+                <!-- 参議院 全政党グラフ -->
+                <div class="glass-subcard rounded-2xl p-4 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h4 class="text-sm sm:text-base font-black text-emerald-800">🏛️ 参議院 政党別議席（定数 248 / 過半数 125）</h4>
+                        <span class="text-xs font-bold text-slate-500">黒線＝過半数ライン</span>
+                    </div>
+                    <div id="modal-upper-bar" class="w-full h-9 bg-slate-200 rounded-xl overflow-hidden flex relative border border-slate-300">
+                        <!-- JSで全政党セグメント生成 -->
+                    </div>
+                    <div id="modal-upper-party-cards" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1">
+                        <!-- JSで全政党の議席カード生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2C. 今月の戦略実行モーダル（別画面） ==================== -->
+    <div id="modal-strategy" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel border-2 border-amber-300 rounded-3xl max-w-3xl w-full p-5 sm:p-6 space-y-4 max-h-[90vh] flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-black text-slate-900">⚡ 今月の戦略コマンド実行室</h3>
+                    <p class="text-xs font-bold text-slate-600 mt-0.5">毎月2回まで実行可能（現在の資金: <span id="strategy-modal-funds" class="text-amber-600 font-black">0.0億円</span>）</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <div id="strategy-modal-ap" class="text-xs sm:text-sm font-black px-3.5 py-2 bg-sky-100 text-sky-900 border border-sky-200 rounded-xl">
+                        残り戦略: 2/2回
+                    </div>
+                    <button id="btn-next-turn-strategy" class="text-xs sm:text-sm font-black px-4 py-2.5 bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white rounded-xl shadow transition cursor-pointer">
+                        📅 翌月へ進む ▶
+                    </button>
+                    <button id="btn-close-strategy-modal" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs sm:text-sm font-black border border-slate-300 cursor-pointer">
+                        ✕ 閉じる
+                    </button>
+                </div>
+            </div>
+
+            <div id="command-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 overflow-y-auto pr-1 flex-1">
+                <!-- JSで戦略コマンドボタンを生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 3. 突発政局・法案・不祥事モーダル ==================== -->
+    <div id="modal-event" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel border-2 border-sky-300 rounded-3xl max-w-xl w-full p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between">
+                <span id="event-badge" class="px-3 py-1 bg-rose-600 text-white text-xs font-black rounded-lg">突発政局ニュース</span>
+                <span id="event-date" class="text-xs font-bold text-slate-500">2018年3月</span>
+            </div>
+            <h3 id="event-title" class="text-lg sm:text-xl font-black text-slate-900 leading-snug">イベントタイトル</h3>
+            <p id="event-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed glass-subcard p-4 rounded-2xl">
+                イベント詳細説明文
+            </p>
+            <div id="event-choices" class="space-y-2.5 pt-2">
+                <!-- 選択肢ボタン -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 4. 個別交渉・引き抜き・合流モーダル ==================== -->
+    <div id="modal-action" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel border-2 border-sky-300 rounded-3xl max-w-xl w-full p-5 sm:p-6 space-y-4 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div>
+                    <h3 id="action-modal-title" class="text-lg sm:text-xl font-black text-slate-900">対象政党の選択</h3>
+                    <p id="action-modal-subtitle" class="text-xs font-bold text-slate-500 mt-0.5">交渉・連携する相手を選択してください</p>
+                </div>
+                <button id="btn-close-action-modal" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs sm:text-sm font-black border border-slate-300 cursor-pointer">
+                    ✕ 閉じる
+                </button>
+            </div>
+            <div id="action-modal-body" class="space-y-3 overflow-y-auto pr-1 flex-1">
+                <!-- 動的コンテンツ -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 5. 臨時代表選（党首交代）モーダル ==================== -->
+    <div id="modal-leader-change" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel border-2 border-amber-300 rounded-3xl max-w-xl w-full p-5 sm:p-6 space-y-4 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div>
+                    <span class="px-2.5 py-0.5 bg-amber-500 text-white text-xs font-black rounded">臨時党大会</span>
+                    <h3 class="text-lg sm:text-xl font-black text-slate-900 mt-1">緊急代表選・党首交代</h3>
+                </div>
+                <button id="btn-close-leader-modal" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs sm:text-sm font-black border border-slate-300 cursor-pointer">
+                    キャンセル
+                </button>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                資金 <strong class="text-amber-600">1.5億円</strong> を投じて臨時代表選を実施し、新しい党首へバトンタッチします（無党派層の期待・勢い <strong class="text-sky-700">+12%</strong>、選挙戦のしこりで党内結束度 <strong class="text-rose-600">-8%</strong>）。
+            </p>
+            <div id="leader-change-options" class="space-y-2.5 overflow-y-auto pr-1 flex-1">
+                <!-- 交代候補一覧 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 5B. 党執行部人事（4役任命）モーダル ==================== -->
+    <div id="modal-cabinet" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel border-2 border-indigo-300 rounded-3xl max-w-2xl w-full p-5 sm:p-6 space-y-4 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <div>
+                    <span class="px-2.5 py-0.5 bg-indigo-600 text-white text-xs font-black rounded">適材適所の布陣</span>
+                    <h3 class="text-lg sm:text-xl font-black text-slate-900 mt-1">👔 党執行部人事（党四役 任命）</h3>
+                </div>
+                <button id="btn-close-cabinet-modal" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs sm:text-sm font-black border border-slate-300 cursor-pointer">
+                    ✕ 閉じる
+                </button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                党内の実在議員（引き抜き入党組を含む）から<strong>幹事長・政調会長・選対委員長・国対委員長</strong>を任命します。各議員の特性に合った役職に就けると強力なボーナスが発動します！
+            </p>
+            <div id="cabinet-roles-body" class="space-y-3 overflow-y-auto pr-1 flex-1">
+                <!-- JSで4役の任命セレクターを生成 -->
+            </div>
+            <button id="btn-save-cabinet" class="w-full py-3.5 px-5 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white font-black text-sm sm:text-base rounded-2xl shadow-md transition cursor-pointer">
+                ✅ この執行部人事を決定する
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 6. 戦略・イベント実行後リザルトモーダル（スクショ対応） ==================== -->
+    <div id="modal-action-result" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-md flex items-center justify-center p-4">
+        <div id="action-result-card" class="bg-white border-4 border-sky-600 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div id="action-result-top-bar" class="h-3 w-full bg-sky-600"></div>
+            <div class="p-5 sm:p-6 space-y-4">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="flex items-center gap-2">
+                        <span id="action-result-party-badge" class="px-2.5 py-0.5 rounded-full text-xs font-black text-white bg-sky-600">希望の党</span>
+                        <span id="action-result-leader-badge" class="text-xs font-bold text-slate-700">代表：玉木 雄一郎</span>
+                    </div>
+                    <span id="action-result-date" class="text-xs font-bold text-slate-500">2017年11月（1ヶ月目）</span>
+                </div>
+
+                <div>
+                    <span id="action-result-tag" class="inline-block px-2.5 py-0.5 bg-amber-100 text-amber-800 border border-amber-200 rounded-md text-xs font-black mb-1">今月の戦略実行完了</span>
+                    <h3 id="action-result-title" class="text-lg sm:text-xl font-black text-slate-900 leading-snug">戦略タイトル</h3>
+                </div>
+
+                <p id="action-result-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    実行結果メッセージ
+                </p>
+
+                <div class="grid grid-cols-4 gap-2 text-center bg-sky-50/70 p-3 rounded-2xl border border-sky-100">
+                    <div>
+                        <div class="text-[10px] font-bold text-slate-500">衆院現有</div>
+                        <div id="ar-stat-lower" class="text-xs sm:text-sm font-black text-sky-700">50議席</div>
+                    </div>
+                    <div class="border-l border-slate-200">
+                        <div class="text-[10px] font-bold text-slate-500">衆院予想</div>
+                        <div id="ar-stat-est" class="text-xs sm:text-sm font-black text-amber-600">50議席</div>
+                    </div>
+                    <div class="border-l border-slate-200">
+                        <div class="text-[10px] font-bold text-slate-500">支持率</div>
+                        <div id="ar-stat-support" class="text-xs sm:text-sm font-black text-emerald-700">2.4%</div>
+                    </div>
+                    <div class="border-l border-slate-200">
+                        <div class="text-[10px] font-bold text-slate-500">結束度</div>
+                        <div id="ar-stat-unity" class="text-xs sm:text-sm font-black text-indigo-700">40%</div>
+                    </div>
+                </div>
+
+                <button id="btn-close-action-result" class="w-full py-3.5 px-5 bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-black text-sm sm:text-base rounded-2xl shadow-md transition cursor-pointer">
+                    ▶ 確認して政局へ戻る
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 7. 選挙公示・候補擁立＆開票速報・SNS共有モーダル ==================== -->
+    <div id="modal-election" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel border-2 border-amber-400 rounded-3xl max-w-2xl w-full p-5 sm:p-6 space-y-4 max-h-[92vh] flex flex-col">
+            <div class="border-b border-slate-200 pb-3">
+                <span id="election-badge" class="px-3 py-1 bg-rose-600 text-white text-xs font-black rounded-lg">選挙公示</span>
+                <h3 id="election-title" class="text-xl sm:text-2xl font-black text-slate-900 mt-1.5">運命の選挙戦</h3>
+                <p id="election-subtitle" class="text-xs font-bold text-slate-600 mt-0.5">重点5選挙区の候補者擁立を決定してください</p>
+            </div>
+
+            <!-- 擁立候補選択パネル -->
+            <div id="election-nomination-panel" class="space-y-3 overflow-y-auto pr-1 flex-1">
+                <div id="nomination-districts-list" class="space-y-2.5"></div>
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                    <button id="btn-skip-nomination" class="flex-1 py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-black text-xs sm:text-sm rounded-2xl transition cursor-pointer">
+                        ⏩ 一括自動擁立して開票へ
+                    </button>
+                    <button id="btn-confirm-nomination" class="flex-1 py-3 px-4 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-black text-xs sm:text-sm rounded-2xl shadow-md transition cursor-pointer">
+                        🗳️ この布陣で公示・投票日へ！
+                    </button>
+                </div>
+            </div>
+
+            <!-- 開票結果パネル -->
+            <div id="election-result-panel" class="hidden space-y-4 overflow-y-auto pr-1 flex-1">
+                <div class="p-4 bg-white rounded-2xl border border-slate-200 space-y-3 shadow-sm">
+                    <div class="flex items-end justify-between">
+                        <div>
+                            <div id="res-party-name" class="text-xs font-black text-slate-500">獲得議席</div>
+                            <div id="res-my-seats" class="text-3xl sm:text-4xl font-black text-sky-700">120</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xs font-bold text-slate-500">与党勢力</div>
+                            <div class="text-xl sm:text-2xl font-black text-rose-600"><span id="res-ruling-seats">250</span> 議席</div>
+                        </div>
+                    </div>
+                    <div class="w-full h-5 bg-slate-200 rounded-full overflow-hidden flex relative">
+                        <div id="res-bar-my" class="bg-sky-600 h-full transition-all duration-700" style="width: 30%;"></div>
+                        <div id="res-bar-other" class="bg-slate-400 h-full transition-all duration-700" style="width: 20%;"></div>
+                        <div id="res-bar-ruling" class="bg-rose-600 h-full transition-all duration-700" style="width: 50%;"></div>
+                        <div class="absolute top-0 bottom-0 left-1/2 w-0.5 bg-slate-900"></div>
+                    </div>
+                    <div id="election-rank" class="text-sm sm:text-base font-black text-amber-600">判定ランク</div>
+                    <p id="election-comment" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- SNS画像シェアボタン群 -->
+                <div class="p-3.5 bg-sky-50/80 border border-sky-200 rounded-2xl space-y-2">
+                    <div class="text-xs font-black text-sky-900">📸 開票速報リザルトカードをSNSで共有</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <button id="btn-share-x" class="py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white text-xs font-black rounded-xl cursor-pointer transition">
+                            𝕏 ポスト＆画像保存
+                        </button>
+                        <button id="btn-share-insta" class="py-2.5 px-3 bg-gradient-to-r from-pink-600 to-amber-500 hover:opacity-90 text-white text-xs font-black rounded-xl cursor-pointer transition">
+                            📷 インスタ用画像保存
+                        </button>
+                        <button id="btn-share-native" class="py-2.5 px-3 bg-sky-600 hover:bg-sky-500 text-white text-xs font-black rounded-xl cursor-pointer transition">
+                            📤 スマホ共有メニュー
+                        </button>
+                    </div>
+                    <div id="share-status-toast" class="hidden text-[11px] font-bold text-emerald-700"></div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <button id="btn-election-continue" class="flex-1 py-3.5 px-4 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white font-black text-xs sm:text-sm rounded-2xl shadow-md transition cursor-pointer">
+                        ▶ 次の政局へ進む
+                    </button>
+                    <button id="btn-return-title" class="py-3.5 px-4 bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-black text-xs sm:text-sm rounded-2xl transition cursor-pointer">
+                        🏠 タイトルへ戻る
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- リザルト画像生成用オフスクリーンCanvas -->
+    <canvas id="share-result-canvas" width="1200" height="675" class="hidden"></canvas>
+
+    <!-- ==================== ゲームロジック（JavaScript） ==================== -->
+    <script>
+        // ==================== 1. マスターデータ定義（政党イメージカラー付） ====================
+        const DIFFICULTIES_DATA = [
+            {
+                id: "easy",
+                name: "かんたん",
+                badge: "追い風・資金潤沢",
+                badgeColor: "bg-emerald-100 text-emerald-800",
+                desc: "世論の逆風が穏やかで政治資金収入も多め。まずは政権交代の流れを体験したい方向け。",
+                seatMult: 1.15,
+                fundIncomeMult: 1.35,
+                defectionThreshold: 18
+            },
+            {
+                id: "normal",
+                name: "ふつう",
+                badge: "推奨・標準バランス",
+                badgeColor: "bg-sky-100 text-sky-800",
+                desc: "大敗直後の厳しいスタートから、政策対案・野党連携・執行部人事を駆使して政権交代を目指す標準モード。",
+                seatMult: 1.0,
+                fundIncomeMult: 1.0,
+                defectionThreshold: 26
+            },
+            {
+                id: "hard",
+                name: "むずかしい",
+                badge: "茨の道・離党警戒",
+                badgeColor: "bg-rose-100 text-rose-800",
+                desc: "与党の壁が厚く資金難と離党ドミノの危機が常に付きまとう高難度モード。",
+                seatMult: 0.88,
+                fundIncomeMult: 0.8,
+                defectionThreshold: 34
+            }
+        ];
+
+        const SCENARIOS_DATA = [
+            {
+                id: "kibo_2017",
+                era: "2017年11月〜",
+                startYear: 2017,
+                startMonth: 11,
+                partyName: "希望の党",
+                partyColor: "#16a34a", // 希望の党グリーン
+                title: "希望の党 再建編（2017年）",
+                badge: "小池旋風失速・50議席からの出発",
+                desc: "「排除」発言の失速で235人擁立からわずか50議席に惨敗。立憲民主党に野党第一党の座を奪われた状態から、現実保守・中道改革路線で逆転を狙う。",
+                initStats: {
+                    actualSeats: 50,
+                    upperSeats: 12,
+                    rulingSeats: 313,
+                    rulingUpperSeats: 146,
+                    rulingParties: [
+                        { name: "自由民主党", seats: 284, upperSeats: 121, color: "#16a34a" },
+                        { name: "公明党", seats: 29, upperSeats: 25, color: "#eab308" }
+                    ],
+                    support: 2.4,
+                    unity: 40,
+                    funds: 8.5,
+                    momentum: 24
+                },
+                otherParties: [
+                    { id: "cdp", name: "立憲民主党", seats: 55, upperSeats: 18, relation: 35, color: "#2563eb", merged: false },
+                    { id: "ishin", name: "日本維新の会", seats: 11, upperSeats: 12, relation: 58, color: "#84cc16", merged: false },
+                    { id: "jcp", name: "日本共産党", seats: 12, upperSeats: 14, relation: 18, color: "#991b1b", merged: false }
+                ],
+                recruitPool: [
+                    { id: "rec_hosono", name: "細野 豪志", fromParty: "無所属", seats: 1, upperSeats: 0, skill: "政権経験・発信力", desc: "元環境相。無党派層へのアピールと政策立案力を強化。" },
+                    { id: "rec_nagashima", name: "長島 昭久", fromParty: "無所属", seats: 1, upperSeats: 0, skill: "外交・安全保障通", desc: "保守・中道層の受け皿拡大に大きく貢献。" },
+                    { id: "rec_genba", name: "玄葉 光一郎", fromParty: "無所属", seats: 1, upperSeats: 0, skill: "選挙調整・重鎮", desc: "東北基盤の強化と党内調整力を高める。" },
+                    { id: "rec_eda", name: "江田 憲司", fromParty: "無所属", seats: 1, upperSeats: 0, skill: "野党再編の仕掛け人", desc: "他野党とのパイプを太くし合流交渉を後押し。" }
+                ],
+                districtNominees: [
+                    { district: "東京1区（都心決戦）", regular: "松原 仁（党公認・前職）", united: "海江田 万里（野党統一）", star: "細野 豪志（目玉転出）" },
+                    { district: "神奈川8区（都市無党派）", regular: "中堅新人候補（党公認）", united: "江田 憲司（野党統一）", star: "著名ジャーナリスト新人" },
+                    { district: "愛知1区（中京圏）", regular: "吉田 統彦（党公認）", united: "牧 義夫（野党統一）", star: "名古屋市議エース新人" },
+                    { district: "大阪3区（関西激戦）", regular: "独自公認新人", united: "維新・中道選挙区調整候補", star: "元関西テレビキャスター" },
+                    { district: "香川2区（四国拠点）", regular: "玉木 雄一郎（代表自ら陣頭）", united: "野党一本化・完勝体制", star: "若手経済学者新人" }
+                ]
+            },
+            {
+                id: "chudo_2026",
+                era: "2026年2月〜",
+                startYear: 2026,
+                startMonth: 2,
+                partyName: "中道改革連合",
+                partyColor: "#0284c7", // 中道シアンブルー
+                title: "中道改革連合 大敗再建編（2026年）",
+                badge: "立憲・公明合流も49議席に沈んだ直後",
+                desc: "高市自民党の圧倒的旋風の前に、立憲民主党と公明党の合流新党『中道改革連合』は公示前172議席から49議席へ激減。SNSの逆風を跳ね返し中道勢力を再建せよ。",
+                initStats: {
+                    actualSeats: 49,
+                    upperSeats: 42,
+                    rulingSeats: 316,
+                    rulingUpperSeats: 138,
+                    rulingParties: [
+                        { name: "自由民主党", seats: 316, upperSeats: 138, color: "#16a34a" }
+                    ],
+                    support: 3.1,
+                    unity: 45,
+                    funds: 11.0,
+                    momentum: 22
+                },
+                otherParties: [
+                    { id: "dpfp", name: "国民民主党", seats: 34, upperSeats: 15, relation: 52, color: "#f59e0b", merged: false },
+                    { id: "ishin26", name: "日本維新の会", seats: 32, upperSeats: 18, relation: 40, color: "#84cc16", merged: false },
+                    { id: "sansei", name: "参政党・保守系", seats: 14, upperSeats: 8, relation: 22, color: "#ea580c", merged: false },
+                    { id: "jcp26", name: "日本共産党", seats: 10, upperSeats: 11, relation: 30, color: "#991b1b", merged: false }
+                ],
+                recruitPool: [
+                    { id: "rec_edano26", name: "枝野 幸男", fromParty: "無所属", seats: 1, upperSeats: 0, skill: "草の根リベラル結集", desc: "旧立憲支持層の離反を食い止め組織力を回復。" },
+                    { id: "rec_yamaguchi26", name: "山口 那津男", fromParty: "無所属・顧問", seats: 0, upperSeats: 1, skill: "福祉・平和の中道調整", desc: "旧公明支持母体との信頼を修復し参院基盤を強化。" },
+                    { id: "rec_maehara26", name: "前原 誠司", fromParty: "無所属", seats: 1, upperSeats: 0, skill: "非自民中道結集", desc: "国民民主・維新とのパイプ役として選挙区調整を推進。" },
+                    { id: "rec_izumi26", name: "泉 健太", fromParty: "無所属", seats: 1, upperSeats: 0, skill: "若手育成・発信刷新", desc: "SNSでの炎上鎮火と若手候補発掘を加速。" }
+                ],
+                districtNominees: [
+                    { district: "東京12区（首都圏中道拠点）", regular: "岡本 三成（党公認・前職）", united: "中道・国民民主推薦統一", star: "元官僚・経済アナリスト新人" },
+                    { district: "埼玉5区（大宮決戦）", regular: "枝野 幸男（重鎮復帰戦）", united: "非自民野党一本化候補", star: "若手現役市長（転出擁立）" },
+                    { district: "千葉4区（首都圏ベッドタウン）", regular: "野田 佳彦（前首相・背水戦）", united: "中道改革統一候補", star: "人気報道キャスター新人" },
+                    { district: "兵庫2区（関西中道地盤）", regular: "赤羽 一嘉（前国交相）", united: "関西非自民調整候補", star: "若手女性弁護士新人" },
+                    { district: "北海道10区（農村・地方決戦）", regular: "稲津 久（前職・雪辱戦）", united: "全野党統一候補", star: "道議会エース若手" }
+                ]
+            },
+            {
+                id: "dpj_2015",
+                era: "2015年1月〜",
+                startYear: 2015,
+                startMonth: 1,
+                partyName: "民主党",
+                partyColor: "#dc2626", // 民主党レッド
+                title: "民主党 代表落選再建編（2015年）",
+                badge: "海江田代表落選・73議席からの再出発",
+                desc: "2014年12月総選挙で現職代表の海江田万里氏が落選し73議席に低迷。アベノミクス1強体制に対抗すべく、新たな党代表のもとで野党再編と信頼回復へ挑む。",
+                initStats: {
+                    actualSeats: 73,
+                    upperSeats: 59,
+                    rulingSeats: 326,
+                    rulingUpperSeats: 135,
+                    rulingParties: [
+                        { name: "自由民主党", seats: 291, upperSeats: 115, color: "#16a34a" },
+                        { name: "公明党", seats: 35, upperSeats: 20, color: "#eab308" }
+                    ],
+                    support: 4.2,
+                    unity: 48,
+                    funds: 12.5,
+                    momentum: 26
+                },
+                otherParties: [
+                    { id: "ishin15", name: "維新の党", seats: 41, upperSeats: 11, relation: 62, color: "#84cc16", merged: false },
+                    { id: "jcp15", name: "日本共産党", seats: 21, upperSeats: 11, relation: 28, color: "#991b1b", merged: false },
+                    { id: "seikatsu15", name: "生活の党と山本太郎", seats: 2, upperSeats: 3, relation: 45, color: "#7c3aed", merged: false }
+                ],
+                recruitPool: [
+                    { id: "rec_kaieda15", name: "海江田 万里", fromParty: "前代表（返り咲き準備）", seats: 1, upperSeats: 0, skill: "経済通・党内融和", desc: "東京1区での雪辱を期し党の精神的支柱となる。" },
+                    { id: "rec_eda15", name: "江田 憲司", fromParty: "維新の党", seats: 1, upperSeats: 0, skill: "民進党合流の立役者", desc: "維新の党との合流協議を一気に加速させる。" },
+                    { id: "rec_mabuchi15", name: "馬淵 澄夫", fromParty: "無所属", seats: 1, upperSeats: 0, skill: "国土強靭化・政策通", desc: "現場主義の政策立案で無党派層を引き寄せる。" },
+                    { id: "rec_yamamoto15", name: "山本 太郎", fromParty: "生活の党", seats: 0, upperSeats: 1, skill: "街頭演説のカリスマ", desc: "圧倒的な街頭動員力とSNS拡散力を付与。" }
+                ],
+                districtNominees: [
+                    { district: "東京1区（前代表雪辱区）", regular: "海江田 万里（前代表・背水）", united: "野党統一・海江田擁立", star: "若手経済評論家新人" },
+                    { district: "三重3区（党重鎮選挙区）", regular: "岡田 克也（無敗の鉄人）", united: "野党共闘・岡田一本化", star: "県議会トップ当選新人" },
+                    { district: "静岡5区（東海激戦区）", regular: "細野 豪志（次世代エース）", united: "非自民一本化候補", star: "元市長・改革派候補" },
+                    { district: "東京7区（都心接戦区）", regular: "長妻 昭（ミスター年金）", united: "野党統一・長妻擁立", star: "福祉NPO代表新人" },
+                    { district: "大阪7区（関西突破口）", regular: "独自公認新人", united: "維新の党・選挙区調整枠", star: "元関西ニュースキャスター" }
+                ]
+            },
+            {
+                id: "dpj_2012",
+                era: "2012年12月〜",
+                startYear: 2012,
+                startMonth: 12,
+                partyName: "民主党（下野直後）",
+                partyColor: "#dc2626", // 民主党レッド
+                title: "民主党 下野再建編（2012年12月）",
+                badge: "230議席→57議席へ転落した政権交代直後",
+                desc: "3年3ヶ月の政権運営の末、第46回衆院選で自民党に政権を奪還され、現職閣僚8人が落選し57議席へ転落。痛烈な逆風の中から信頼を取り戻す茨の道。",
+                initStats: {
+                    actualSeats: 57,
+                    upperSeats: 86,
+                    rulingSeats: 325,
+                    rulingUpperSeats: 118,
+                    rulingParties: [
+                        { name: "自由民主党", seats: 294, upperSeats: 84, color: "#16a34a" },
+                        { name: "公明党", seats: 31, upperSeats: 19, color: "#eab308" }
+                    ],
+                    support: 3.2,
+                    unity: 36,
+                    funds: 14.0,
+                    momentum: 18
+                },
+                otherParties: [
+                    { id: "ishin12", name: "日本維新の会", seats: 54, upperSeats: 3, relation: 35, color: "#84cc16", merged: false },
+                    { id: "minna12", name: "みんなの党", seats: 18, upperSeats: 11, relation: 48, color: "#0ea5e9", merged: false },
+                    { id: "mirai12", name: "日本未来の党", seats: 9, upperSeats: 12, relation: 40, color: "#10b981", merged: false },
+                    { id: "jcp12", name: "日本共産党", seats: 8, upperSeats: 6, relation: 20, color: "#991b1b", merged: false }
+                ],
+                recruitPool: [
+                    { id: "rec_ozawa12", name: "小沢 一郎", fromParty: "日本未来の党", seats: 1, upperSeats: 0, skill: "選挙の剛腕・組織戦", desc: "小選挙区での候補者調整と選挙戦術を劇的に強化。" },
+                    { id: "rec_watanabe12", name: "渡辺 喜美", fromParty: "みんなの党", seats: 1, upperSeats: 0, skill: "行政改革・アジェンダ設定", desc: "公務員制度改革・脱官僚路線で都市部支持を獲得。" },
+                    { id: "rec_gemba12", name: "玄葉 光一郎", fromParty: "無所属", seats: 1, upperSeats: 0, skill: "前外相・外交実務", desc: "現実的な外交安保政策で保守層からの信頼を回復。" },
+                    { id: "rec_azumi12", name: "安住 淳", fromParty: "無所属", seats: 1, upperSeats: 0, skill: "国対政治のスペシャリスト", desc: "国会運営と野党間調整の交渉力を引き上げる。" }
+                ],
+                districtNominees: [
+                    { district: "千葉4区（前首相選挙区）", regular: "野田 佳彦（前首相）", united: "野党一本化候補", star: "若手県議エース" },
+                    { district: "埼玉5区（官房長官経験者）", regular: "枝野 幸男（前経産相）", united: "非自民統一候補", star: "元市長・改革派新人" },
+                    { district: "奈良2区（関西再建拠点）", regular: "馬淵 澄夫（前国交相）", united: "関西野党調整候補", star: "若手弁護士新人" },
+                    { district: "愛知11区（労組・産業基盤）", regular: "古本 伸一郎（組織代表）", united: "全野党推薦候補", star: "元自動車労組委員長" },
+                    { district: "北海道8区（王国奪還戦）", regular: "逢坂 誠二（前首相補佐官）", united: "道内野党統一候補", star: "元町長・地方創生候補" }
+                ]
+            },
+            {
+                id: "ldp_2009",
+                era: "2009年9月〜",
+                startYear: 2009,
+                startMonth: 9,
+                partyName: "自由民主党（野党転落）",
+                partyColor: "#16a34a", // 自民党グリーン
+                title: "自由民主党 2009年下野再建編",
+                badge: "鳩山民主党308議席の旋風で119議席へ転落",
+                desc: "2009年8月第45回衆院選で民主党に歴史的政権交代を許し、300議席から119議席へと惨敗・結党以来初の野党転落。谷垣禎一新総裁らとともに「自民党をぶっ壊す」反省と信頼回復から政権奪還へ挑む。",
+                initStats: {
+                    actualSeats: 119,
+                    upperSeats: 84,
+                    rulingSeats: 320,
+                    rulingUpperSeats: 135,
+                    rulingParties: [
+                        { name: "民主党", seats: 308, upperSeats: 113, color: "#dc2626" },
+                        { name: "社会民主党", seats: 7, upperSeats: 5, color: "#0ea5e9" },
+                        { name: "国民新党", seats: 3, upperSeats: 4, color: "#d97706" }
+                    ],
+                    support: 8.8,
+                    unity: 44,
+                    funds: 16.0,
+                    momentum: 20
+                },
+                otherParties: [
+                    { id: "komei09", name: "公明党", seats: 21, upperSeats: 21, relation: 72, color: "#eab308", merged: false },
+                    { id: "minna09", name: "みんなの党", seats: 5, upperSeats: 0, relation: 48, color: "#06b6d4", merged: false },
+                    { id: "jcp09", name: "日本共産党", seats: 9, upperSeats: 7, relation: 15, color: "#991b1b", merged: false }
+                ],
+                recruitPool: [
+                    { id: "rec_watanabe09", name: "渡辺 喜美", fromParty: "みんなの党", seats: 1, upperSeats: 0, skill: "脱官僚・行革路線", desc: "都市部無党派層の支持と政策発信力を取り込む。" },
+                    { id: "rec_hirano09", name: "平沼 赳夫", fromParty: "無所属（保守系）", seats: 1, upperSeats: 0, skill: "伝統保守の結集", desc: "離党していた保守重鎮が復党し岩盤保守層を固める。" },
+                    { id: "rec_yoichi09", name: "舛添 要一", fromParty: "参院・改革派", seats: 0, upperSeats: 1, skill: "メディア発信・知名度", desc: "テレビ世論へのアピール力と参院議席を強化。" },
+                    { id: "rec_sonoda09", name: "園田 博之", fromParty: "保守系無所属", seats: 1, upperSeats: 0, skill: "地方・農林水産業基盤", desc: "地方組織の立て直しと農村票の奪還を後押し。" }
+                ],
+                districtNominees: [
+                    { district: "京都5区（新総裁選挙区）", regular: "谷垣 禎一（総裁自ら陣頭）", united: "自公協力・盤石体制", star: "若手府議エース新人" },
+                    { district: "山口4区（元首相雪辱戦）", regular: "安倍 晋三（保守再生の旗手）", united: "自公推薦・圧倒勝利枠", star: "若手官僚出身新人" },
+                    { district: "神奈川11区（次世代エース）", regular: "小泉 進次郎（若手刷新の象徴）", united: "自公推薦・無党派席巻", star: "地元市長経験者" },
+                    { district: "東京1区（都心激戦区）", regular: "与謝野 馨（財政・経済重鎮）", united: "自公協力・都心奪還候補", star: "人気経済キャスター新人" },
+                    { district: "北海道5区（王国奪還戦）", regular: "町村 信孝（元官房長官・背水）", united: "自公推薦・組織総動員", star: "道議会若手ホープ" }
+                ]
+            }
+        ];
+
+        const LEADERS_DATA = {
+            kibo_2017: [
+                { id: "tamaki", name: "玉木 雄一郎", title: "共同代表・現実路線派", specialty: "policy", specialtyLabel: "政策立案◎", skillName: "政策通の現実路線", skillDesc: "政策対案・議員立法の効果+35%", statsBonus: { support: 0.5, unity: 5, funds: 1.0, momentum: 4 } },
+                { id: "izumi", name: "泉 健太", title: "国対委員長・調整型", specialty: "diet", specialtyLabel: "国会・他党交渉◎", skillName: "対話と協調の架け橋", skillDesc: "他野党との交渉・友好度上昇+40%", statsBonus: { support: 0.2, unity: 10, funds: 0.5, momentum: 2 } },
+                { id: "furukawa", name: "古川 元久", title: "幹事長・経済財政通", specialty: "org", specialtyLabel: "党務・資金◎", skillName: "税制・成長戦略の設計者", skillDesc: "政治資金調達と経済政策支持+30%", statsBonus: { support: 0.4, unity: 6, funds: 2.5, momentum: 3 } },
+                { id: "mabuchi", name: "馬淵 澄夫", title: "選対委員長・実務派", specialty: "election", specialtyLabel: "選挙戦略◎", skillName: "徹底した選挙区分析", skillDesc: "選挙獲得議席ボーナス+15%", statsBonus: { support: 0.3, unity: 4, funds: 1.0, momentum: 5 } },
+                { id: "watanabe_shu", name: "渡辺 周", title: "安全保障調査会長", specialty: "election", specialtyLabel: "選挙・保守層◎", skillName: "現実的安保・保守中道", skillDesc: "保守層切り崩し・与党議席減効果UP", statsBonus: { support: 0.4, unity: 5, funds: 1.2, momentum: 4 } },
+                { id: "kishi", name: "岸本 周平", title: "元財務官僚・改革派", specialty: "org", specialtyLabel: "資金管理◎", skillName: "行財政改革の旗手", skillDesc: "資金消費コスト-15%・政策信頼UP", statsBonus: { support: 0.3, unity: 7, funds: 2.0, momentum: 3 } }
+            ],
+            chudo_2026: [
+                { id: "noda26", name: "野田 佳彦", title: "共同代表・元内閣総理大臣", specialty: "diet", specialtyLabel: "演説・国会◎", skillName: "重厚な政権経験と演説力", skillDesc: "国会論戦と無党派信頼度+35%", statsBonus: { support: 1.0, unity: 8, funds: 2.0, momentum: 5 } },
+                { id: "saito26", name: "斉藤 鉄夫", title: "共同代表・旧公明代表", specialty: "org", specialtyLabel: "組織・結束◎", skillName: "鉄壁の組織力と生活者目線", skillDesc: "党内結束度と地方選挙基盤+35%", statsBonus: { support: 0.5, unity: 14, funds: 2.5, momentum: 2 } },
+                { id: "ogawa26", name: "小川 淳也", title: "幹事長・対話型リーダー", specialty: "election", specialtyLabel: "無党派・選挙◎", skillName: "誠実な対話とSNS発信刷新", skillDesc: "SNS逆風軽減・無党派期待+40%", statsBonus: { support: 0.8, unity: 6, funds: 0.8, momentum: 8 } },
+                { id: "okamoto26", name: "岡本 三成", title: "政調会長・元外資系金融", specialty: "policy", specialtyLabel: "経済政策◎", skillName: "現役世代への経済・金融政策", skillDesc: "政治資金調達と経済支持率+35%", statsBonus: { support: 0.7, unity: 5, funds: 3.0, momentum: 6 } },
+                { id: "shina26", name: "階 猛", title: "法務・憲法調査会長", specialty: "policy", specialtyLabel: "法制・追及◎", skillName: "論理的追及とガバナンス", skillDesc: "不祥事ダメージ半減・国会追及+30%", statsBonus: { support: 0.5, unity: 8, funds: 1.0, momentum: 5 } },
+                { id: "nakano26", name: "中野 洋昌", title: "国対委員長・若手実務派", specialty: "diet", specialtyLabel: "与野党国対◎", skillName: "与野党交渉と議員立法推進", skillDesc: "議員立法・他党交渉の成功率+35%", statsBonus: { support: 0.4, unity: 9, funds: 1.2, momentum: 5 } }
+            ],
+            dpj_2015: [
+                { id: "okada15", name: "岡田 克也", title: "代表候補・原理原則の改革派", specialty: "org", specialtyLabel: "党内統治◎", skillName: "潔癖なガバナンスと重鎮力", skillDesc: "党内結束と与党批判の説得力+35%", statsBonus: { support: 1.0, unity: 12, funds: 2.0, momentum: 3 } },
+                { id: "hosono15", name: "細野 豪志", title: "代表候補・次世代エース", specialty: "election", specialtyLabel: "選挙・発信◎", skillName: "圧倒的発信力と保守中道拡大", skillDesc: "ネット発信・街頭演説の支持上昇+40%", statsBonus: { support: 1.2, unity: 4, funds: 1.5, momentum: 9 } },
+                { id: "nagatsuma15", name: "長妻 昭", title: "代表候補・ミスター年金", specialty: "policy", specialtyLabel: "社会保障政策◎", skillName: "生活防衛・社会保障の鬼", skillDesc: "政策対案・庶民派支持の獲得+35%", statsBonus: { support: 0.9, unity: 8, funds: 1.0, momentum: 6 } },
+                { id: "edano15", name: "枝野 幸男", title: "幹事長・組織防衛の要", specialty: "org", specialtyLabel: "組織防衛◎", skillName: "立憲主義と草の根ネットワーク", skillDesc: "地方行脚・組織結束の維持力+35%", statsBonus: { support: 0.7, unity: 14, funds: 1.5, momentum: 4 } },
+                { id: "gemba15", name: "玄葉 光一郎", title: "元外相・現実路線派", specialty: "policy", specialtyLabel: "外交安保政策◎", skillName: "外交安保の現実解提示", skillDesc: "無党派層と保守層の信頼獲得+30%", statsBonus: { support: 0.6, unity: 7, funds: 1.8, momentum: 5 } },
+                { id: "maehara15", name: "前原 誠司", title: "元外相・非自民結集派", specialty: "diet", specialtyLabel: "野党再編交渉◎", skillName: "野党再編と安全保障論戦", skillDesc: "他野党友好度と引き抜き成功率+35%", statsBonus: { support: 0.8, unity: 3, funds: 1.5, momentum: 7 } }
+            ],
+            dpj_2012: [
+                { id: "kaieda12", name: "海江田 万里", title: "新代表候補・経済政策通", specialty: "policy", specialtyLabel: "経済政策◎", skillName: "穏健な党内融和と経済論戦", skillDesc: "党内結束度の維持・回復力+35%", statsBonus: { support: 0.5, unity: 15, funds: 1.5, momentum: 3 } },
+                { id: "mabuchi12", name: "馬淵 澄夫", title: "新代表候補・現場主義実務派", specialty: "election", specialtyLabel: "選挙戦術◎", skillName: "震災復興・防災の現場力", skillDesc: "地方行脚と政策対案の効果+35%", statsBonus: { support: 0.6, unity: 8, funds: 1.2, momentum: 6 } },
+                { id: "hosono12", name: "細野 豪志", title: "幹事長・若手刷新の旗手", specialty: "election", specialtyLabel: "発信・選挙◎", skillName: "世代交代アピールとメディア発信", skillDesc: "無党派層期待と発信効果+40%", statsBonus: { support: 0.9, unity: 5, funds: 1.5, momentum: 9 } },
+                { id: "edano12", name: "枝野 幸男", title: "前経産相・危機管理の鉄人", specialty: "diet", specialtyLabel: "国会論戦◎", skillName: "徹夜の国会論戦と組織防衛", skillDesc: "国会追及と党内ガバナンス+35%", statsBonus: { support: 0.7, unity: 10, funds: 1.5, momentum: 5 } },
+                { id: "okada12", name: "岡田 克也", title: "前副総理・剛直の改革派", specialty: "org", specialtyLabel: "幹事長・改革◎", skillName: "潔癖な政治改革・信頼回復", skillDesc: "政治資金クリーン化と支持回復+30%", statsBonus: { support: 0.8, unity: 9, funds: 2.0, momentum: 4 } },
+                { id: "noda12", name: "野田 佳彦", title: "前首相（続投IFルート）", specialty: "diet", specialtyLabel: "国会・財政◎", skillName: "社会保障と税の一体改革", skillDesc: "財政・外交の現実路線で信頼維持", statsBonus: { support: 0.4, unity: 6, funds: 2.5, momentum: 3 } }
+            ],
+            ldp_2009: [
+                { id: "tanigaki09", name: "谷垣 禎一", title: "新総裁・誠実な再建リーダー", specialty: "org", specialtyLabel: "党内融和◎", skillName: "謙虚な反省と党内融和", skillDesc: "党内結束度の維持・回復力+40%", statsBonus: { support: 0.8, unity: 16, funds: 2.0, momentum: 4 } },
+                { id: "kono09", name: "河野 太郎", title: "総裁選候補・改革派の急先鋒", specialty: "diet", specialtyLabel: "鋭い追及◎", skillName: "脱派閥・行革の鋭い追及", skillDesc: "国会論戦とSNS・無党派支持+40%", statsBonus: { support: 1.1, unity: 3, funds: 1.5, momentum: 10 } },
+                { id: "ishiba09", name: "石破 茂", title: "政調会長・政策と安保の論客", specialty: "policy", specialtyLabel: "政策立案の鬼◎", skillName: "徹底した政策対案と地方重視", skillDesc: "政策対案・地方行脚の効果+35%", statsBonus: { support: 1.2, unity: 6, funds: 1.8, momentum: 7 } },
+                { id: "abe09", name: "安倍 晋三", title: "元首相・保守再生の旗手", specialty: "election", specialtyLabel: "選挙・保守結集◎", skillName: "外交安保の立て直しと保守結集", skillDesc: "与党切り崩し・選挙議席ボーナス+15%", statsBonus: { support: 0.9, unity: 9, funds: 2.5, momentum: 6 } },
+                { id: "oshima09", name: "大島 理森", title: "幹事長・国対政治の重鎮", specialty: "diet", specialtyLabel: "国対政治の匠◎", skillName: "自公連携と国会運営の巧みさ", skillDesc: "他党交渉・資金調達力+35%", statsBonus: { support: 0.5, unity: 12, funds: 3.0, momentum: 3 } },
+                { id: "koizumi09", name: "小泉 進次郎", title: "新人エース・世代交代の象徴", specialty: "election", specialtyLabel: "選挙の顔・集客◎", skillName: "圧倒的街頭演説とメディア注目", skillDesc: "街頭演説・発信の支持上昇+40%", statsBonus: { support: 1.3, unity: 5, funds: 1.5, momentum: 11 } }
+            ]
+        };
+
+        const EXEC_ROLES_DEF = [
+            { key: "kanjicho", title: "幹事長", specialty: "org", bonusDesc: "党務統括（党内結束維持＆毎月資金収入UP）" },
+            { key: "seicho", title: "政調会長", specialty: "policy", bonusDesc: "政策立案（政策支持率上昇＆対案効果UP）" },
+            { key: "sentai", title: "選対委員長", specialty: "election", bonusDesc: "選挙戦略（衆院予想議席＆獲得議席ボーナス）" },
+            { key: "kokutai", title: "国対委員長", specialty: "diet", bonusDesc: "国会対策（国会追及＆他野党友好度上昇UP）" }
+        ];
+
+        const COMMANDS_DATA = [
+            {
+                id: "diet_debate",
+                icon: "🎙️",
+                name: "国会予算委での集中追及",
+                tag: "支持率・勢い",
+                apCost: 1,
+                fundCost: 0.4,
+                desc: "NHK中継入りの予算委員会で政府の失策や説明不足を鋭く追及し、世論の注目を集める。"
+            },
+            {
+                id: "policy_proposal",
+                icon: "📑",
+                name: "現実的な政策対案の発表",
+                tag: "支持率・信頼",
+                apCost: 1,
+                fundCost: 0.6,
+                desc: "「批判だけでなく対案を」を掲げ、減税・教育無償化・社会保障改革の具体案を発表。"
+            },
+            {
+                id: "member_bill",
+                icon: "📜",
+                name: "議員立法の提出（単独・共同）",
+                tag: "法案提出",
+                apCost: 1,
+                fundCost: 0.5,
+                desc: "独自法案を単独提出して色を出すか、他野党と共同提出して友好度と実現圧力を高める。"
+            },
+            {
+                id: "party_negotiation",
+                icon: "🤝",
+                name: "他党個別交渉・選挙区調整／合流",
+                tag: "野党連携・新党",
+                apCost: 1,
+                fundCost: 0.5,
+                desc: "特定の野党幹部と会談し友好度をアップ。友好75%以上の党とは自由な党名での新党合流も可能！"
+            },
+            {
+                id: "recruit_mp",
+                icon: "🧲",
+                name: "実在議員の引き抜き・入党工作",
+                tag: "議席直接増加",
+                apCost: 1,
+                fundCost: 1.2,
+                desc: "無所属や他党の実在有力議員に接触し入党を要請。成功すれば衆参の現有議席が直接増加！"
+            },
+            {
+                id: "party_unity",
+                icon: "🛡️",
+                name: "両院議員懇談会・党内融和",
+                tag: "結束回復",
+                apCost: 1,
+                fundCost: 0.5,
+                desc: "ベテランから若手まで徹底対話を行い、路線対立や離党ドミノの火種を鎮める。"
+            },
+            {
+                id: "local_tour",
+                icon: "🚐",
+                name: "全国縦断・地方行脚＆街頭演説",
+                tag: "地方基盤・資金",
+                apCost: 1,
+                fundCost: 0.7,
+                desc: "地方の商店街や駅前で草の根対話集会を開き、地方組織のテコ入れと個人献金を募る。"
+            },
+            {
+                id: "sns_campaign",
+                icon: "📱",
+                name: "ネット番組出演・SNSショート発信",
+                tag: "無党派層拡大",
+                apCost: 1,
+                fundCost: 0.3,
+                desc: "YouTube討論やSNS動画で若手・無党派層へ直接訴えかけ、支持のうねりを作る。"
+            }
+        ];
+
+        const CABINET_BILLS_EVENTS = [
+            {
+                badge: "重要内閣提出法案",
+                title: "政府が「防衛増税・社会保険料引き上げ関連法案」を提出",
+                desc: "与党が今国会最重要法案として採決を急いでいます。野党第一党としてどのような国会対応をとりますか？",
+                choices: [
+                    {
+                        text: "野党各党と結束し徹底反対・牛歩戦術で廃案を狙う",
+                        effect: (s) => {
+                            s.momentum += 7;
+                            s.support += 0.6;
+                            s.otherParties.forEach(p => { if (!p.merged) p.relation = Math.min(100, p.relation + 8); });
+                            return "野党共闘の姿勢を鮮明にし、他野党との友好度と支持率が上昇しました！";
+                        }
+                    },
+                    {
+                        text: "負担軽減の修正協議に応じ、一部修正のうえ賛成に回る",
+                        effect: (s) => {
+                            s.support += 0.9;
+                            s.unity -= 6;
+                            s.otherParties.forEach(p => { if (!p.merged) p.relation = Math.max(0, p.relation - 7); });
+                            return "「現実的な成果を出した」と無党派層から評価された一方、一部野党・党内強硬派からは反発を受けました。";
+                        }
+                    },
+                    {
+                        text: "他野党と共同で「家計支援・減税対案」をぶつけ審議入りを迫る",
+                        effect: (s) => {
+                            s.support += 0.7;
+                            s.momentum += 5;
+                            s.otherParties.forEach(p => { if (!p.merged) p.relation = Math.min(100, p.relation + 5); });
+                            return "対案路線と野党連携を両立させ、メディアでも大きく取り上げられました！";
+                        }
+                    }
+                ]
+            },
+            {
+                badge: "重要内閣提出法案",
+                title: "政府が「政治資金規正法・改正与党案」を単独提出",
+                desc: "政治とカネの問題を受け、与党が抜け道の多い改正案を提出しました。どう対応しますか？",
+                choices: [
+                    {
+                        text: "企業・団体献金の全面禁止を掲げ与党案に断固反対",
+                        effect: (s) => {
+                            s.support += 0.8;
+                            s.momentum += 6;
+                            s.funds = Math.max(0.5, s.funds - 0.6);
+                            return "クリーンな政治を訴え支持率が上昇！（企業献金自粛により資金は微減）";
+                        }
+                    },
+                    {
+                        text: "政策活動費の廃止を条件に修正合意し、成立させる",
+                        effect: (s) => {
+                            s.support += 0.7;
+                            s.unity -= 4;
+                            return "与党から譲歩を引き出し「改革の主導権を握った」と報道されました。";
+                        }
+                    }
+                ]
+            }
+        ];
+
+        const RANDOM_EVENTS_DATA = [
+            // 与党スキャンダル・逆風
+            {
+                type: "ruling_scandal",
+                badge: "与党スキャンダル速報",
+                title: "与党閣僚の政治資金パーティ裏金・不記載疑惑が発覚！",
+                desc: "週刊誌報道をきっかけに、与党有力閣僚の政治資金収支報告書に巨額の不記載が発覚。内閣支持率が急落しています。",
+                choices: [
+                    {
+                        text: "予算委で集中砲火を浴びせ辞任に追い込む（支持率・勢い大幅UP）",
+                        effect: (s) => {
+                            s.support += 1.4;
+                            s.momentum += 10;
+                            s.rulingSeats = Math.max(200, s.rulingSeats - 4);
+                            return "厳しい追及により閣僚が辞任！内閣支持率が急落しわが党へ追い風が吹いています！";
+                        }
+                    },
+                    {
+                        text: "追及とあわせて「透明化法案」を同時提出し格の違いを見せる",
+                        effect: (s) => {
+                            s.support += 1.1;
+                            s.unity += 5;
+                            s.momentum += 7;
+                            return "批判だけでなく法改正案まで提示した姿勢が評価され、党勢が安定上昇しました。";
+                        }
+                    }
+                ]
+            },
+            {
+                type: "ruling_gaffe",
+                badge: "政府失言ニュース",
+                title: "与党幹部が地方視察で「国民の痛みを軽視する失言」",
+                desc: "物価高に苦しむ国民感情を逆なでする発言がテレビで大きく報じられ、無党派層の怒りが高まっています。",
+                choices: [
+                    {
+                        text: "全国で緊急街頭演説を行い物価高対策を訴える",
+                        effect: (s) => {
+                            s.support += 1.0;
+                            s.momentum += 8;
+                            return "機敏な街頭アクションが奏功し、無党派層の期待が集まりました！";
+                        }
+                    },
+                    {
+                        text: "党本部で緊急経済対策パッケージをとりまとめ発表する",
+                        effect: (s) => {
+                            s.support += 0.9;
+                            s.funds = Math.max(0, s.funds - 0.3);
+                            return "即座に対策案を示したことで現実政党としての評価が高まりました。";
+                        }
+                    }
+                ]
+            },
+            // 野党不祥事・スキャンダル（多め）
+            {
+                type: "opp_scandal",
+                badge: "⚠️ 党内不祥事・緊急事態",
+                title: "わが党の幹部議員に「過去の失言・二重基準」批判が噴出！",
+                desc: "政府を追及していた党幹部自身が過去に同様の問題を抱えていたことが報道され、野党側にも厳しい目が向けられています。",
+                choices: [
+                    {
+                        text: "即座に役職停止・厳正処分を下し代表が謝罪会見を開く",
+                        effect: (s) => {
+                            s.unity -= 9;
+                            s.support -= 0.3;
+                            return "身内に甘い体質を否定し支持率低下を最小限に抑えましたが、党内では不満がくすぶっています。";
+                        }
+                    },
+                    {
+                        text: "「表現が不適切だった」と釈明にとどめ幹部を庇う",
+                        effect: (s) => {
+                            s.support -= 1.3;
+                            s.momentum -= 10;
+                            return "「与党には厳しく身内に甘い」と世論とSNSで大炎上し、支持率と勢いが大きく落ち込みました。";
+                        }
+                    }
+                ]
+            },
+            {
+                type: "opp_scandal",
+                badge: "⚠️ 政治資金トラブル発覚",
+                title: "党地方総支部の収支報告書に「事務ミスによる不記載」が判明！",
+                desc: "野党第一党としてクリーンさを売りにしていた矢先、地方支部の資金処理ミスが発覚しました。",
+                choices: [
+                    {
+                        text: "外部弁護士による全支部一斉調査と訂正公開を自腹で実施",
+                        effect: (s) => {
+                            s.funds = Math.max(0, s.funds - 1.2);
+                            s.support -= 0.2;
+                            return "資金1.2億円を投じて徹底調査・公表したことで「誠実な対応」と一定の理解を得ました。";
+                        }
+                    },
+                    {
+                        text: "担当者への口頭注意のみで済ませる",
+                        effect: (s) => {
+                            s.support -= 1.1;
+                            s.momentum -= 8;
+                            return "説明責任が不十分と批判され、支持率が低下しました。";
+                        }
+                    }
+                ]
+            },
+            {
+                type: "opp_scandal",
+                badge: "⚠️ 議員スキャンダル",
+                title: "若手衆院議員のSNS不適切投稿＆公私混同問題が週刊誌にスクープ！",
+                desc: "当選1回の若手議員のプライベートな不祥事が報じられ、党執行部の任命責任が問われています。",
+                choices: [
+                    {
+                        text: "離党勧告を突きつけ議員辞職・離党させる（議席-1）",
+                        effect: (s) => {
+                            s.actualSeats = Math.max(10, s.actualSeats - 1);
+                            s.support -= 0.2;
+                            s.unity -= 4;
+                            return "痛みを伴う離党勧告により現有議席を1つ失いましたが、世論の批判は鎮静化しました。";
+                        }
+                    },
+                    {
+                        text: "厳重注意処分にとどめ議員活動で挽回させる",
+                        effect: (s) => {
+                            s.support -= 1.2;
+                            s.momentum -= 9;
+                            return "議席は守ったものの「身内に甘い」と猛批判を浴び支持率が急落しました。";
+                        }
+                    }
+                ]
+            },
+            {
+                type: "opp_scandal",
+                badge: "⚠️ 内部情報リーク",
+                title: "党執行部役員会の非公開音声がネットメディアに流出！",
+                desc: "他党への本音や党内対立のやりとりが録音・流出。他野党との関係悪化と党内の疑心暗鬼が広がっています。",
+                choices: [
+                    {
+                        text: "代表自ら他野党党首へ直接謝罪・釈明行脚を行う",
+                        effect: (s) => {
+                            s.unity -= 5;
+                            s.otherParties.forEach(p => { if (!p.merged) p.relation = Math.max(0, p.relation - 3); });
+                            return "素早いトップ外交で他党との関係悪化を最小限に食い止めました。";
+                        }
+                    },
+                    {
+                        text: "リーク犯人捜しを命じ情報統制を強める",
+                        effect: (s) => {
+                            s.unity -= 12;
+                            s.support -= 0.5;
+                            return "党内が疑心暗鬼に陥り、党内結束度が大きく低下しました。";
+                        }
+                    }
+                ]
+            },
+            // 2026年中道改革連合向けSNS批判・炎上イベント
+            {
+                type: "sns_backlash_26",
+                badge: "🔥 SNSトレンド大炎上",
+                title: "「過去の主張と真逆では？」旧立憲・旧公明の矛盾比較動画が数百万再生！",
+                desc: "SNS上で合流前の発言と現在の公約を並べた切り抜き動画が爆発的に拡散。『典型的な野合だ』と激しいハッシュタグ批判が起きています。",
+                choices: [
+                    {
+                        text: "代表がネット生放送に出演し、路線変更の理由を正面から1時間説明",
+                        effect: (s) => {
+                            s.support -= 0.3;
+                            s.momentum += 4;
+                            return "逃げずに生討論で説明した姿勢が一部の無党派層に届き、炎上が鎮火しました。";
+                        }
+                    },
+                    {
+                        text: "法的措置や削除要請をちらつかせ火消しを図る",
+                        effect: (s) => {
+                            s.support -= 1.4;
+                            s.momentum -= 11;
+                            return "「言論封殺だ」とさらなる逆効果（ストライサンド効果）を招き大炎上しました！";
+                        }
+                    }
+                ]
+            },
+            {
+                type: "sns_backlash_26",
+                badge: "🔥 SNS・ネット世論逆風",
+                title: "公式SNSアカウントの広報企画が「庶民感覚とズレている」と大喜利炎上！",
+                desc: "若者向けに企画した公式キャンペーン投稿が意図と逆に受け止められ、SNS上で冷笑と批判の的になっています。",
+                choices: [
+                    {
+                        text: "企画を即撤回し、若手議員主導で現場の声を聞くライブ配信へ切替",
+                        effect: (s) => {
+                            s.funds = Math.max(0, s.funds - 0.3);
+                            s.support -= 0.2;
+                            return "素早い軌道修正でダメージを最小限に抑えました。";
+                        }
+                    },
+                    {
+                        text: "「真意が伝わっていない」と長文の釈明文を投稿",
+                        effect: (s) => {
+                            s.support -= 1.0;
+                            s.momentum -= 7;
+                            return "「言い訳がましい」とさらに拡散され、無党派層の期待が冷え込みました。";
+                        }
+                    }
+                ]
+            }
+        ];
+
+        // ==================== 2. メインゲームコントローラー ====================
+        class NagatachoGame {
+            constructor() {
+                this.selectedScenarioId = SCENARIOS_DATA[0].id;
+                this.selectedLeaderId = LEADERS_DATA[SCENARIOS_DATA[0].id][0].id;
+                this.selectedDifficultyId = "normal";
+                this.state = null;
+                this.historyStack = [];
+                this.currentNominationSelections = [];
+                this.initTitleScreen();
+                this.bindEvents();
+            }
+
+            initTitleScreen() {
+                this.renderScenarioSelect();
+                this.renderLeaderSelect();
+                this.renderDifficultySelect();
+            }
+
+            renderScenarioSelect() {
+                const container = document.getElementById("scenario-list");
+                container.innerHTML = "";
+                SCENARIOS_DATA.forEach(sc => {
+                    const isSelected = sc.id === this.selectedScenarioId;
+                    const card = document.createElement("div");
+                    card.className = `p-4 rounded-2xl border-2 transition cursor-pointer ${
+                        isSelected
+                            ? "bg-white border-sky-600 shadow-lg ring-2 ring-sky-200"
+                            : "glass-subcard border-slate-200/80 hover:border-sky-300"
+                    }`;
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-3 h-3 rounded-full inline-block shadow-sm" style="background-color: ${sc.partyColor};"></span>
+                                <span class="text-xs font-black px-2 py-0.5 rounded text-white" style="background-color: ${sc.partyColor};">${sc.partyName}</span>
+                            </div>
+                            <span class="text-[11px] font-bold text-slate-500">${sc.era}</span>
+                        </div>
+                        <h3 class="text-sm sm:text-base font-black text-slate-900">${sc.title}</h3>
+                        <div class="text-[11px] font-bold text-rose-600 mt-0.5">${sc.badge}</div>
+                        <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${sc.desc}</p>
+                        <div class="mt-2.5 pt-2 border-t border-slate-200/70 flex items-center gap-3 text-[11px] font-bold text-slate-700">
+                            <span>衆院 <strong class="text-sky-700">${sc.initStats.actualSeats}</strong>議席</span>
+                            <span>参院 <strong class="text-emerald-700">${sc.initStats.upperSeats}</strong>議席</span>
+                            <span>支持率 <strong class="text-amber-600">${sc.initStats.support}%</strong></span>
+                        </div>
+                    `;
+                    card.onclick = () => {
+                        this.selectedScenarioId = sc.id;
+                        this.selectedLeaderId = LEADERS_DATA[sc.id][0].id;
+                        this.renderScenarioSelect();
+                        this.renderLeaderSelect();
+                    };
+                    container.appendChild(card);
+                });
+            }
+
+            renderLeaderSelect() {
+                const container = document.getElementById("leader-list");
+                container.innerHTML = "";
+                const leaders = LEADERS_DATA[this.selectedScenarioId] || [];
+                leaders.forEach(ld => {
+                    const isSelected = ld.id === this.selectedLeaderId;
+                    const card = document.createElement("div");
+                    card.className = `p-3.5 rounded-2xl border-2 transition cursor-pointer ${
+                        isSelected
+                            ? "bg-white border-amber-500 shadow-md ring-2 ring-amber-200"
+                            : "glass-subcard border-slate-200/80 hover:border-amber-300"
+                    }`;
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-black text-slate-900">${ld.name}</span>
+                            ${isSelected ? '<span class="text-[10px] font-black px-2 py-0.5 bg-amber-500 text-white rounded-full">選択中</span>' : ''}
+                        </div>
+                        <div class="text-[11px] font-bold text-slate-500 mt-0.5">${ld.title}</div>
+                        <div class="mt-2 p-2 bg-amber-50/80 rounded-xl border border-amber-200/60">
+                            <div class="text-[11px] font-black text-amber-800">★ ${ld.skillName}</div>
+                            <div class="text-[10px] text-slate-700 mt-0.5">${ld.skillDesc}</div>
+                        </div>
+                    `;
+                    card.onclick = () => {
+                        this.selectedLeaderId = ld.id;
+                        this.renderLeaderSelect();
+                    };
+                    container.appendChild(card);
+                });
+            }
+
+            renderDifficultySelect() {
+                const container = document.getElementById("difficulty-list");
+                container.innerHTML = "";
+                DIFFICULTIES_DATA.forEach(df => {
+                    const isSelected = df.id === this.selectedDifficultyId;
+                    const card = document.createElement("div");
+                    card.className = `p-3 rounded-2xl border-2 transition cursor-pointer ${
+                        isSelected
+                            ? "bg-white border-rose-500 shadow-md ring-2 ring-rose-200"
+                            : "glass-subcard border-slate-200/80 hover:border-rose-300"
+                    }`;
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-black text-slate-900">${df.name}</span>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${df.badgeColor}">${df.badge}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-600 mt-1 leading-snug">${df.desc}</p>
+                    `;
+                    card.onclick = () => {
+                        this.selectedDifficultyId = df.id;
+                        this.renderDifficultySelect();
+                    };
+                    container.appendChild(card);
+                });
+            }
+
+            bindEvents() {
+                document.getElementById("btn-start-game").onclick = () => this.startGame();
+                document.getElementById("btn-next-turn-header").onclick = () => this.nextTurn();
+                document.getElementById("btn-next-turn-strategy").onclick = () => {
+                    document.getElementById("modal-strategy").classList.add("hidden");
+                    this.nextTurn();
+                };
+                document.getElementById("btn-open-strategy-main").onclick = () => this.openStrategyModal();
+                document.getElementById("btn-close-strategy-modal").onclick = () => {
+                    document.getElementById("modal-strategy").classList.add("hidden");
+                };
+                document.getElementById("btn-open-seats-modal").onclick = () => this.openSeatsChartModal();
+                document.getElementById("graph-lower-bar").onclick = () => this.openSeatsChartModal();
+                document.getElementById("graph-upper-bar").onclick = () => this.openSeatsChartModal();
+                document.getElementById("btn-close-seats-modal").onclick = () => {
+                    document.getElementById("modal-seats-chart").classList.add("hidden");
+                };
+                document.getElementById("btn-undo").onclick = () => this.undoTurn();
+                document.getElementById("btn-change-leader").onclick = () => this.openLeaderChangeModal();
+                document.getElementById("btn-close-leader-modal").onclick = () => {
+                    document.getElementById("modal-leader-change").classList.add("hidden");
+                };
+                document.getElementById("btn-open-cabinet").onclick = () => this.openCabinetModal();
+                document.getElementById("btn-close-cabinet-modal").onclick = () => {
+                    document.getElementById("modal-cabinet").classList.add("hidden");
+                };
+                document.getElementById("btn-save-cabinet").onclick = () => this.saveCabinetAssignments();
+                document.getElementById("btn-close-action-modal").onclick = () => this.closeActionModal();
+                document.getElementById("btn-return-title").onclick = () => {
+                    document.getElementById("modal-election").classList.add("hidden");
+                    document.getElementById("screen-main-game").classList.add("hidden");
+                    document.getElementById("screen-title").classList.remove("hidden");
+                };
+                document.getElementById("btn-header-return-title").onclick = () => this.openReturnTitleConfirm();
+                document.getElementById("btn-close-action-result").onclick = () => {
+                    document.getElementById("modal-action-result").classList.add("hidden");
+                };
+                document.getElementById("btn-share-x").onclick = () => this.handleResultShare("x");
+                document.getElementById("btn-share-insta").onclick = () => this.handleResultShare("instagram");
+                document.getElementById("btn-share-native").onclick = () => this.handleResultShare("native");
+            }
+
+            openReturnTitleConfirm() {
+                const modal = document.getElementById("modal-event");
+                document.getElementById("event-badge").textContent = "確認メニュー";
+                document.getElementById("event-date").textContent = this.getCurrentDateLabel();
+                document.getElementById("event-title").textContent = "タイトル画面（シナリオ・代表選択）へ戻りますか？";
+                document.getElementById("event-desc").textContent = "現在のプレイ進行状況はリセットされ、別の時代シナリオや党代表・難易度を選んで新しく始めることができます。";
+                const choicesBox = document.getElementById("event-choices");
+                choicesBox.innerHTML = "";
+
+                const yesBtn = document.createElement("button");
+                yesBtn.className = "w-full text-left p-4 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white text-sm sm:text-base font-black transition cursor-pointer shadow-sm";
+                yesBtn.textContent = "▶ はい、タイトル画面へ戻る";
+                yesBtn.onclick = () => {
+                    modal.classList.add("hidden");
+                    document.getElementById("screen-main-game").classList.add("hidden");
+                    document.getElementById("screen-title").classList.remove("hidden");
+                };
+
+                const noBtn = document.createElement("button");
+                noBtn.className = "w-full text-left p-4 rounded-2xl bg-white hover:bg-slate-100 border-2 border-slate-200 text-slate-800 text-sm sm:text-base font-black transition cursor-pointer";
+                noBtn.textContent = "▶ いいえ、現在の政局を続ける";
+                noBtn.onclick = () => {
+                    modal.classList.add("hidden");
+                };
+
+                choicesBox.appendChild(yesBtn);
+                choicesBox.appendChild(noBtn);
+                modal.classList.remove("hidden");
+            }
+
+            startGame() {
+                const sc = SCENARIOS_DATA.find(s => s.id === this.selectedScenarioId);
+                const diff = DIFFICULTIES_DATA.find(d => d.id === this.selectedDifficultyId);
+                const leaders = LEADERS_DATA[this.selectedScenarioId] || [];
+                const leader = leaders.find(l => l.id === this.selectedLeaderId) || leaders[0];
+
+                const nonLeaders = leaders.filter(l => l.id !== leader.id);
+                const initialExecutives = {
+                    kanjicho: nonLeaders[0] ? nonLeaders[0].id : leader.id,
+                    seicho: nonLeaders[1] ? nonLeaders[1].id : leader.id,
+                    sentai: nonLeaders[2] ? nonLeaders[2].id : leader.id,
+                    kokutai: nonLeaders[3] ? nonLeaders[3].id : leader.id
+                };
+
+                // 初回参院選（7〜22ヶ月目）と初回統一地方選（9〜28ヶ月目）をランダム設定
+                const firstUpper = Math.floor(Math.random() * 16) + 7;
+                let firstLocal = Math.floor(Math.random() * 20) + 9;
+                if (firstLocal === firstUpper) firstLocal += 2;
+
+                this.state = {
+                    scenarioId: sc.id,
+                    partyName: sc.partyName,
+                    partyColor: sc.partyColor,
+                    difficulty: diff,
+                    leader: { ...leader },
+                    executives: initialExecutives,
+                    recruitedPoliticians: [],
+                    turn: 1,
+                    maxTurns: 48,
+                    turnsSinceLowerElection: 1,
+                    startYear: sc.startYear,
+                    startMonth: sc.startMonth,
+                    nextUpperElectionTurn: firstUpper,
+                    nextLocalElectionTurn: firstLocal,
+                    ap: 2,
+                    maxAp: 2,
+                    actualSeats: sc.initStats.actualSeats,
+                    upperSeats: sc.initStats.upperSeats,
+                    rulingSeats: sc.initStats.rulingSeats,
+                    rulingUpperSeats: sc.initStats.rulingUpperSeats,
+                    rulingParties: JSON.parse(JSON.stringify(sc.initStats.rulingParties)),
+                    support: Number((sc.initStats.support + leader.statsBonus.support).toFixed(1)),
+                    unity: Math.min(100, sc.initStats.unity + leader.statsBonus.unity),
+                    funds: Number((sc.initStats.funds + leader.statsBonus.funds).toFixed(1)),
+                    momentum: Math.min(100, sc.initStats.momentum + leader.statsBonus.momentum),
+                    otherParties: JSON.parse(JSON.stringify(sc.otherParties)),
+                    recruitPool: JSON.parse(JSON.stringify(sc.recruitPool)),
+                    logs: []
+                };
+
+                this.historyStack = [];
+                this.addLog(
+                    `🎉 ${sc.partyName} 新執行部発足！`,
+                    `${leader.name}新代表のもと、衆院${this.state.actualSeats}議席・支持率${this.state.support}%から政権奪還作戦がスタートしました！`,
+                    "info"
+                );
+
+                document.getElementById("screen-title").classList.add("hidden");
+                document.getElementById("screen-main-game").classList.remove("hidden");
+                this.updateUI();
+            }
+
+            saveSnapshot() {
+                this.historyStack.push(JSON.parse(JSON.stringify(this.state)));
+                if (this.historyStack.length > 10) this.historyStack.shift();
+            }
+
+            undoTurn() {
+                if (this.historyStack.length === 0) return;
+                this.state = this.historyStack.pop();
+                this.updateUI();
+            }
+
+            closeActionModal() {
+                document.getElementById("modal-action").classList.add("hidden");
+            }
+
+            openLeaderChangeModal() {
+                const s = this.state;
+                const modal = document.getElementById("modal-leader-change");
+                const box = document.getElementById("leader-change-options");
+                box.innerHTML = "";
+                const candidates = this.getAllAvailablePoliticians().filter(p => p.id !== s.leader.id);
+                candidates.forEach(cand => {
+                    const btn = document.createElement("button");
+                    btn.className = "w-full text-left p-3.5 rounded-2xl bg-white hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-400 transition cursor-pointer";
+                    btn.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-black text-slate-900">${cand.name}</span>
+                            <span class="text-[11px] font-black px-2 py-0.5 bg-amber-100 text-amber-800 rounded">${cand.specialtyLabel || "実力派"}</span>
+                        </div>
+                        <div class="text-xs text-slate-600 mt-0.5">${cand.title} — ★${cand.skillName}</div>
+                    `;
+                    btn.onclick = () => {
+                        if (s.funds < 1.5) {
+                            this.showActionResultPopup("資金不足", "臨時代表選を実行できません", "臨時代表選には資金1.5億円が必要です。");
+                            modal.classList.add("hidden");
+                            return;
+                        }
+                        this.saveSnapshot();
+                        s.funds = Number((s.funds - 1.5).toFixed(1));
+                        s.leader = { ...cand };
+                        s.momentum = Math.min(100, s.momentum + 12);
+                        s.unity = Math.max(5, s.unity - 8);
+                        this.clampStats();
+                        const msg = `${cand.name}氏が新代表に選出されました！無党派の勢い+12%、選挙のしこりで結束-8%。`;
+                        this.addLog(`🔄 ${cand.name}新代表が就任`, msg, "info");
+                        modal.classList.add("hidden");
+                        this.updateUI();
+                        this.showActionResultPopup("臨時党大会・代表交代", `🔄 ${cand.name} 新代表誕生！`, msg);
+                    };
+                    box.appendChild(btn);
+                });
+                modal.classList.remove("hidden");
+            }
+
+            openCabinetModal() {
+                const s = this.state;
+                const modal = document.getElementById("modal-cabinet");
+                const body = document.getElementById("cabinet-roles-body");
+                body.innerHTML = "";
+                const members = this.getAllAvailablePoliticians();
+
+                EXEC_ROLES_DEF.forEach(role => {
+                    const currentId = s.executives ? s.executives[role.key] : "";
+                    const wrap = document.createElement("div");
+                    wrap.className = "p-3.5 bg-white border border-slate-200 rounded-2xl space-y-1.5";
+                    wrap.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-black text-indigo-900">${role.title}</span>
+                            <span class="text-[11px] font-bold text-slate-500">${role.bonusDesc}</span>
+                        </div>
+                        <select data-role-key="${role.key}" class="cabinet-role-select w-full p-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs sm:text-sm font-bold text-slate-900">
+                            ${members.map(m => {
+                                const fitBadge = m.specialty === role.specialty ? " ★適任" : "";
+                                return `<option value="${m.id}" ${m.id === currentId ? "selected" : ""}>${m.name}（${m.specialtyLabel || "実務派"}${fitBadge}）</option>`;
+                            }).join("")}
+                        </select>
+                    `;
+                    body.appendChild(wrap);
+                });
+
+                modal.classList.remove("hidden");
+            }
+
+            saveCabinetAssignments() {
+                const s = this.state;
+                const selects = document.querySelectorAll(".cabinet-role-select");
+                const nextExec = { ...s.executives };
+                let fitCount = 0;
+
+                selects.forEach(sel => {
+                    const key = sel.getAttribute("data-role-key");
+                    const chosenId = sel.value;
+                    nextExec[key] = chosenId;
+                    const roleDef = EXEC_ROLES_DEF.find(r => r.key === key);
+                    const member = this.getAllAvailablePoliticians().find(m => m.id === chosenId);
+                    if (roleDef && member && member.specialty === roleDef.specialty) {
+                        fitCount += 1;
+                    }
+                });
+
+                this.saveSnapshot();
+                s.executives = nextExec;
+                s.unity = Math.min(100, s.unity + fitCount * 2);
+                const msg = `党執行部人事を刷新しました（適任配置：${fitCount}/4役、党内結束+${fitCount * 2}%）。`;
+                this.addLog("👔 党執行部人事を決定", msg, "info");
+                document.getElementById("modal-cabinet").classList.add("hidden");
+                this.updateUI();
+                this.showActionResultPopup("執行部人事発令", "👔 新執行部が発足！", msg);
+            }
+
+            nextTurn() {
+                const s = this.state;
+                if (!s) return;
+
+                this.saveSnapshot();
+                s.turn += 1;
+                s.turnsSinceLowerElection += 1;
+                s.ap = s.maxAp;
+
+                // 毎月の資金収入（幹事長ボーナス反映）
+                const kanjicho = this.getExecutiveMember("kanjicho");
+                const kanjichoBonus = (kanjicho && kanjicho.specialty === "org") ? 0.6 : 0;
+                const income = Number(((1.2 + s.actualSeats * 0.008 + kanjichoBonus) * s.difficulty.fundIncomeMult).toFixed(1));
+                s.funds = Number((s.funds + income).toFixed(1));
+
+                // 党内結束が低い場合の離党リスク判定
+                if (s.unity < s.difficulty.defectionThreshold && s.actualSeats > 15 && Math.random() < 0.35) {
+                    const lost = Math.min(3, Math.max(1, Math.floor((s.difficulty.defectionThreshold - s.unity) / 10)));
+                    s.actualSeats -= lost;
+                    s.support = Number((s.support - 0.4).toFixed(1));
+                    this.clampStats();
+                    this.addLog("💔 党内造反・離党ドミノ発生", `党内結束の低下により議員${lost}名が離党（衆院${s.actualSeats}議席へ減少）。両院懇談会での融和が必要です。`, "danger");
+                } else {
+                    this.addLog(`📅 ${this.getCurrentDateLabel()}の政局入り`, `月次活動資金 +${income}億円を確保。今月の戦略（残り${s.ap}回）を判断しましょう。`, "normal");
+                }
+
+                this.clampStats();
+                this.updateUI();
+
+                // 選挙サイクル・電撃解散・突発イベントの判定
+                if (s.turn >= s.maxTurns) {
+                    this.triggerElection("lower", "衆議院議員総選挙（任期満了）");
+                    return;
+                }
+                if (s.turnsSinceLowerElection >= 14 && Math.random() < 0.07) {
+                    this.addLog("⚡ 衆議院 電撃解散！", "首相が電撃解散に踏み切りました！直ちに総選挙へ突入します。", "danger");
+                    this.triggerElection("lower", "衆議院議員総選挙（電撃解散）");
+                    return;
+                }
+                if (s.turn === s.nextUpperElectionTurn) {
+                    this.triggerElection("upper");
+                    return;
+                }
+                if (s.turn === s.nextLocalElectionTurn) {
+                    this.triggerElection("local");
+                    return;
+                }
+                if (Math.random() < 0.45) {
+                    this.triggerRandomEvent();
+                }
+            }
+
+            getCurrentDateLabel() {
+                const s = this.state;
+                const totalMonths = (s.startYear * 12 + (s.startMonth - 1)) + (s.turn - 1);
+                const y = Math.floor(totalMonths / 12);
+                const m = (totalMonths % 12) + 1;
+                return `${y}年${m}月`;
+            }
+
+            getAllAvailablePoliticians() {
+                const s = this.state;
+                const base = LEADERS_DATA[s.scenarioId] || [];
+                return [...base, ...(s.recruitedPoliticians || [])];
+            }
+
+            getExecutiveMember(roleKey) {
+                const s = this.state;
+                const id = s.executives ? s.executives[roleKey] : null;
+                return this.getAllAvailablePoliticians().find(p => p.id === id) || null;
+            }
+
+            getAvgRelation() {
+                const active = this.state.otherParties.filter(p => !p.merged);
+                if (active.length === 0) return 80;
+                return active.reduce((acc, p) => acc + p.relation, 0) / active.length;
+            }
+
+            calculateEstimatedSeats() {
+                const s = this.state;
+                const sentai = this.getExecutiveMember("sentai");
+                const sentaiBonus = (sentai && sentai.specialty === "election") ? 12 : 0;
+                const leaderBonus = s.leader.specialty === "election" ? 10 : 0;
+                const coopBonus = Math.max(0, (this.getAvgRelation() - 45) * 0.45);
+                const raw = (s.actualSeats * 0.55) + (s.support * 6.8) + (s.momentum * 0.55) + (s.unity * 0.25) + coopBonus + sentaiBonus + leaderBonus;
+                return Math.max(15, Math.min(310, Math.round(raw * s.difficulty.seatMult)));
+            }
+
+            clampStats() {
+                const s = this.state;
+                s.support = Number(Math.max(0.5, Math.min(55.0, s.support)).toFixed(1));
+                s.unity = Math.max(5, Math.min(100, Math.round(s.unity)));
+                s.momentum = Math.max(0, Math.min(100, Math.round(s.momentum)));
+                s.funds = Number(Math.max(0, s.funds).toFixed(1));
+            }
+
+            addLog(title, desc, type = "normal") {
+                this.state.logs.unshift({
+                    turn: this.state.turn,
+                    date: this.getCurrentDateLabel(),
+                    title,
+                    desc,
+                    type
+                });
+                if (this.state.logs.length > 40) this.state.logs.pop();
+            }
+
+            updateUI() {
+                const s = this.state;
+                if (!s) return;
+
+                document.getElementById("ui-turn").textContent = s.turn;
+                document.getElementById("ui-turn-badge").style.backgroundColor = s.partyColor;
+                document.getElementById("ui-party-color-dot").style.backgroundColor = s.partyColor;
+                document.getElementById("ui-scenario-title").textContent = `${s.partyName} 再建作戦`;
+                document.getElementById("ui-leader-badge").textContent = `代表：${s.leader.name}`;
+                document.getElementById("ui-difficulty-badge").textContent = s.difficulty.name;
+                document.getElementById("ui-date-label").textContent = this.getCurrentDateLabel();
+
+                const nextUpperDiff = s.nextUpperElectionTurn - s.turn;
+                const nextLocalDiff = s.nextLocalElectionTurn - s.turn;
+                const nextLowerDiff = s.maxTurns - s.turn;
+                document.getElementById("ui-next-election-label").textContent =
+                    `参院選あと${nextUpperDiff}ヶ月 / 統一選あと${nextLocalDiff}ヶ月 / 衆院任期あと${nextLowerDiff}ヶ月`;
+
+                document.getElementById("ui-actual-seats").textContent = s.actualSeats;
+                document.getElementById("ui-upper-seats").textContent = s.upperSeats;
+                document.getElementById("ui-est-seats").textContent = this.calculateEstimatedSeats();
+                document.getElementById("ui-ruling-seats").textContent = s.rulingSeats;
+
+                // APドット＆ボタン表示
+                const apDots = document.getElementById("ui-ap-dots");
+                apDots.innerHTML = "";
+                for (let i = 0; i < s.maxAp; i++) {
+                    const dot = document.createElement("span");
+                    dot.className = `w-2.5 h-2.5 rounded-full ${i < s.ap ? "bg-amber-500 shadow-sm" : "bg-slate-300"}`;
+                    apDots.appendChild(dot);
+                }
+                document.getElementById("ui-ap-text").textContent = `残り${s.ap}/${s.maxAp}回`;
+
+                // 党首＆執行部カード更新
+                document.getElementById("ui-leader-card-box").style.borderLeftColor = s.partyColor;
+                const partyPill = document.getElementById("ui-party-pill");
+                partyPill.textContent = s.partyName;
+                partyPill.style.backgroundColor = s.partyColor;
+                document.getElementById("ui-leader-name").textContent = s.leader.name;
+                document.getElementById("ui-leader-title").textContent = `${s.leader.title}（支持率 ${s.support}% / 結束 ${s.unity}% / 資金 ${s.funds}億円）`;
+                document.getElementById("ui-skill-name").textContent = s.leader.skillName;
+                document.getElementById("ui-skill-desc").textContent = s.leader.skillDesc;
+
+                const execSummary = document.getElementById("ui-exec-summary");
+                execSummary.innerHTML = "";
+                EXEC_ROLES_DEF.forEach(role => {
+                    const m = this.getExecutiveMember(role.key);
+                    const isFit = m && m.specialty === role.specialty;
+                    const div = document.createElement("div");
+                    div.className = "px-2 py-1 rounded-lg bg-white/80 border border-slate-200 flex items-center justify-between";
+                    div.innerHTML = `
+                        <span class="text-slate-500 font-bold">${role.title}</span>
+                        <span class="font-black text-slate-800">${m ? m.name : "-"}${isFit ? ' <span class="text-amber-600">★</span>' : ""}</span>
+                    `;
+                    execSummary.appendChild(div);
+                });
+
+                // 衆参両院勢力図グラフ更新
+                this.renderParliamentBars();
+
+                // 他野党リスト更新
+                const opList = document.getElementById("other-parties-list");
+                opList.innerHTML = "";
+                s.otherParties.forEach(op => {
+                    const item = document.createElement("div");
+                    item.className = "p-2.5 glass-subcard rounded-xl flex items-center justify-between gap-2";
+                    if (op.merged) {
+                        item.innerHTML = `
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full" style="background-color:${op.color};"></span>
+                                <span class="text-xs font-black text-slate-400 line-through">${op.name}</span>
+                            </div>
+                            <span class="text-[11px] font-black text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">合流済み</span>
+                        `;
+                    } else {
+                        item.innerHTML = `
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${op.color};"></span>
+                                    <span class="text-xs font-black text-slate-800 truncate">${op.name}</span>
+                                    <span class="text-[11px] font-bold text-slate-500">衆${op.seats}/参${op.upperSeats}</span>
+                                </div>
+                                <div class="w-32 sm:w-40 h-1.5 bg-slate-200 rounded-full mt-1.5 overflow-hidden">
+                                    <div class="h-full rounded-full transition-all" style="width:${op.relation}%; background-color:${op.color};"></div>
+                                </div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="text-xs font-black ${op.relation >= 75 ? "text-emerald-600" : "text-slate-700"}">友好 ${op.relation}%</span>
+                            </div>
+                        `;
+                    }
+                    opList.appendChild(item);
+                });
+
+                // ニュースタイムライン更新
+                const timeline = document.getElementById("news-timeline");
+                timeline.innerHTML = "";
+                s.logs.forEach(log => {
+                    const card = document.createElement("div");
+                    const borderClass = log.type === "danger"
+                        ? "border-rose-300 bg-rose-50/75"
+                        : log.type === "success"
+                        ? "border-emerald-300 bg-emerald-50/75"
+                        : "border-slate-200 bg-white/85";
+                    card.className = `p-3.5 rounded-2xl border ${borderClass} shadow-sm`;
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 mb-1">
+                            <span class="font-black text-slate-800">${log.title}</span>
+                            <span>${log.date}（${log.turn}ヶ月目）</span>
+                        </div>
+                        <p class="text-xs text-slate-700 leading-relaxed">${log.desc}</p>
+                    `;
+                    timeline.appendChild(card);
+                });
+
+                document.getElementById("btn-undo").disabled = this.historyStack.length === 0;
+            }
+
+            getAllParliamentParties() {
+                const s = this.state;
+                const list = [
+                    { name: s.partyName, seats: s.actualSeats, upperSeats: s.upperSeats, color: s.partyColor, isMe: true }
+                ];
+                s.otherParties.forEach(op => {
+                    if (!op.merged) {
+                        list.push({ name: op.name, seats: op.seats, upperSeats: op.upperSeats, color: op.color });
+                    }
+                });
+                const usedLower = list.reduce((a, b) => a + b.seats, 0) + s.rulingParties.reduce((a, b) => a + b.seats, 0);
+                const usedUpper = list.reduce((a, b) => a + b.upperSeats, 0) + s.rulingParties.reduce((a, b) => a + b.upperSeats, 0);
+                const indLower = Math.max(0, 465 - usedLower);
+                const indUpper = Math.max(0, 248 - usedUpper);
+                if (indLower > 0 || indUpper > 0) {
+                    list.push({ name: "無所属・諸派", seats: indLower, upperSeats: indUpper, color: "#94a3b8" });
+                }
+                s.rulingParties.forEach(rp => {
+                    list.push({ name: rp.name, seats: rp.seats, upperSeats: rp.upperSeats, color: rp.color });
+                });
+                return list;
+            }
+
+            renderParliamentBars() {
+                const s = this.state;
+                const parties = this.getAllParliamentParties();
+                const otherLower = s.otherParties.filter(p => !p.merged).reduce((a, b) => a + b.seats, 0);
+                const otherUpper = s.otherParties.filter(p => !p.merged).reduce((a, b) => a + b.upperSeats, 0);
+
+                document.getElementById("graph-lower-summary").textContent = `わが党 ${s.actualSeats} / 他野党 ${otherLower} / 与党 ${s.rulingSeats}`;
+                document.getElementById("graph-upper-summary").textContent = `わが党 ${s.upperSeats} / 他野党 ${otherUpper} / 与党 ${s.rulingUpperSeats}`;
+
+                const lowerBar = document.getElementById("graph-lower-bar");
+                const upperBar = document.getElementById("graph-upper-bar");
+                lowerBar.innerHTML = "";
+                upperBar.innerHTML = "";
+
+                parties.forEach(p => {
+                    const lPct = (p.seats / 465) * 100;
+                    if (lPct > 0) {
+                        const seg = document.createElement("div");
+                        seg.style.width = `${lPct}%`;
+                        seg.style.backgroundColor = p.color;
+                        seg.className = "h-full flex items-center justify-center text-[10px] font-black text-white overflow-hidden whitespace-nowrap px-0.5 border-r border-white/30";
+                        if (lPct >= 8) seg.textContent = `${p.name} ${p.seats}`;
+                        lowerBar.appendChild(seg);
+                    }
+                    const uPct = (p.upperSeats / 248) * 100;
+                    if (uPct > 0) {
+                        const segU = document.createElement("div");
+                        segU.style.width = `${uPct}%`;
+                        segU.style.backgroundColor = p.color;
+                        segU.className = "h-full flex items-center justify-center text-[10px] font-black text-white overflow-hidden whitespace-nowrap px-0.5 border-r border-white/30";
+                        if (uPct >= 8) segU.textContent = `${p.name} ${p.upperSeats}`;
+                        upperBar.appendChild(segU);
+                    }
+                });
+
+                // 過半数ライン
+                lowerBar.insertAdjacentHTML("beforeend", '<div class="absolute top-0 bottom-0 left-1/2 w-0.5 bg-slate-900 z-10"></div>');
+                upperBar.insertAdjacentHTML("beforeend", '<div class="absolute top-0 bottom-0 left-1/2 w-0.5 bg-slate-900 z-10"></div>');
+
+                // 全政党凡例
+                const legend = document.getElementById("mini-party-legend");
+                legend.innerHTML = "";
+                parties.forEach(p => {
+                    const badge = document.createElement("span");
+                    badge.className = "inline-flex items-center gap-1";
+                    badge.innerHTML = `<span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color:${p.color};"></span><span>${p.name}(${p.seats})</span>`;
+                    legend.appendChild(badge);
+                });
+            }
+
+            openSeatsChartModal() {
+                const parties = this.getAllParliamentParties();
+                const mLowerBar = document.getElementById("modal-lower-bar");
+                const mUpperBar = document.getElementById("modal-upper-bar");
+                const mLowerCards = document.getElementById("modal-lower-party-cards");
+                const mUpperCards = document.getElementById("modal-upper-party-cards");
+
+                mLowerBar.innerHTML = "";
+                mUpperBar.innerHTML = "";
+                mLowerCards.innerHTML = "";
+                mUpperCards.innerHTML = "";
+
+                parties.forEach(p => {
+                    const lPct = ((p.seats / 465) * 100).toFixed(1);
+                    const uPct = ((p.upperSeats / 248) * 100).toFixed(1);
+
+                    if (p.seats > 0) {
+                        const seg = document.createElement("div");
+                        seg.style.width = `${lPct}%`;
+                        seg.style.backgroundColor = p.color;
+                        seg.className = "h-full flex items-center justify-center text-xs font-black text-white overflow-hidden whitespace-nowrap px-1 border-r border-white/30";
+                        if (Number(lPct) >= 7) seg.textContent = `${p.name} ${p.seats}`;
+                        mLowerBar.appendChild(seg);
+                    }
+                    if (p.upperSeats > 0) {
+                        const segU = document.createElement("div");
+                        segU.style.width = `${uPct}%`;
+                        segU.style.backgroundColor = p.color;
+                        segU.className = "h-full flex items-center justify-center text-xs font-black text-white overflow-hidden whitespace-nowrap px-1 border-r border-white/30";
+                        if (Number(uPct) >= 7) segU.textContent = `${p.name} ${p.upperSeats}`;
+                        mUpperBar.appendChild(segU);
+                    }
+
+                    mLowerCards.insertAdjacentHTML("beforeend", `
+                        <div class="p-2.5 bg-white rounded-xl border border-slate-200 flex items-center justify-between">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="w-3 h-3 rounded-full shrink-0" style="background-color:${p.color};"></span>
+                                <span class="text-xs font-black text-slate-800 truncate">${p.name}</span>
+                            </div>
+                            <span class="text-xs font-black text-slate-900 shrink-0">${p.seats}議席 (${lPct}%)</span>
+                        </div>
+                    `);
+
+                    mUpperCards.insertAdjacentHTML("beforeend", `
+                        <div class="p-2.5 bg-white rounded-xl border border-slate-200 flex items-center justify-between">
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="w-3 h-3 rounded-full shrink-0" style="background-color:${p.color};"></span>
+                                <span class="text-xs font-black text-slate-800 truncate">${p.name}</span>
+                            </div>
+                            <span class="text-xs font-black text-slate-900 shrink-0">${p.upperSeats}議席 (${uPct}%)</span>
+                        </div>
+                    `);
+                });
+
+                mLowerBar.insertAdjacentHTML("beforeend", '<div class="absolute top-0 bottom-0 left-1/2 w-0.5 bg-slate-900 z-10"></div>');
+                mUpperBar.insertAdjacentHTML("beforeend", '<div class="absolute top-0 bottom-0 left-1/2 w-0.5 bg-slate-900 z-10"></div>');
+
+                document.getElementById("modal-seats-chart").classList.remove("hidden");
+            }
+
+            openStrategyModal() {
+                const s = this.state;
+                document.getElementById("strategy-modal-funds").textContent = `${s.funds.toFixed(1)}億円`;
+                document.getElementById("strategy-modal-ap").textContent = `残り戦略: ${s.ap}/${s.maxAp}回`;
+
+                const list = document.getElementById("command-list");
+                list.innerHTML = "";
+                COMMANDS_DATA.forEach(cmd => {
+                    const costMult = s.leader.id === "kishi" ? 0.85 : 1.0;
+                    const actualCost = Number((cmd.fundCost * costMult).toFixed(1));
+                    const disabled = s.ap < cmd.apCost || s.funds < actualCost;
+
+                    const btn = document.createElement("button");
+                    btn.disabled = disabled;
+                    btn.className = `cmd-card text-left p-4 rounded-2xl border-2 transition ${
+                        disabled
+                            ? "bg-slate-100 border-slate-200 opacity-50 cursor-not-allowed"
+                            : "bg-white border-slate-200 cursor-pointer"
+                    }`;
+                    btn.innerHTML = `
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-sm font-black text-slate-900">${cmd.icon} ${cmd.name}</span>
+                            <span class="text-[11px] font-black px-2 py-0.5 bg-amber-100 text-amber-800 rounded-lg shrink-0">${actualCost}億円</span>
+                        </div>
+                        <div class="text-[11px] font-bold text-sky-700 mb-1">【${cmd.tag}】</div>
+                        <p class="text-xs text-slate-600 leading-relaxed">${cmd.desc}</p>
+                    `;
+                    btn.onclick = () => this.executeCommand(cmd, actualCost);
+                    list.appendChild(btn);
+                });
+
+                document.getElementById("modal-strategy").classList.remove("hidden");
+            }
+
+            executeCommand(cmd, cost) {
+                const s = this.state;
+                if (s.ap < cmd.apCost || s.funds < cost) return;
+
+                if (cmd.id === "party_negotiation") {
+                    document.getElementById("modal-strategy").classList.add("hidden");
+                    this.openPartyNegotiationModal(cost);
+                    return;
+                }
+                if (cmd.id === "recruit_mp") {
+                    document.getElementById("modal-strategy").classList.add("hidden");
+                    this.openRecruitMpModal(cost);
+                    return;
+                }
+                if (cmd.id === "member_bill") {
+                    document.getElementById("modal-strategy").classList.add("hidden");
+                    this.openMemberBillModal(cost);
+                    return;
+                }
+
+                this.saveSnapshot();
+                s.ap -= cmd.apCost;
+                s.funds = Number((s.funds - cost).toFixed(1));
+
+                const seicho = this.getExecutiveMember("seicho");
+                const kokutai = this.getExecutiveMember("kokutai");
+                let msg = "";
+
+                if (cmd.id === "diet_debate") {
+                    const mult = (s.leader.specialty === "diet" || (kokutai && kokutai.specialty === "diet")) ? 1.35 : 1.0;
+                    const supGain = Number((0.7 * mult).toFixed(1));
+                    const momGain = Math.round(7 * mult);
+                    s.support += supGain;
+                    s.momentum += momGain;
+                    msg = `予算委員会での鋭い追及がテレビ・ネットで話題に！支持率 +${supGain}%、無党派の勢い +${momGain}%！`;
+                } else if (cmd.id === "policy_proposal") {
+                    const mult = (s.leader.specialty === "policy" || (seicho && seicho.specialty === "policy")) ? 1.35 : 1.0;
+                    const supGain = Number((0.8 * mult).toFixed(1));
+                    s.support += supGain;
+                    s.unity += 4;
+                    msg = `具体性のある政策対案を発表し「現実的な政権担当能力がある」と評価！支持率 +${supGain}%、党内結束 +4%！`;
+                } else if (cmd.id === "party_unity") {
+                    const mult = s.leader.specialty === "org" ? 1.35 : 1.0;
+                    const uGain = Math.round(13 * mult);
+                    s.unity += uGain;
+                    msg = `両院議員懇談会で徹底対話を行い、党内の一体感が回復！党内結束度 +${uGain}%！`;
+                } else if (cmd.id === "local_tour") {
+                    const fundBack = Number((0.9 * s.difficulty.fundIncomeMult).toFixed(1));
+                    s.funds = Number((s.funds + fundBack).toFixed(1));
+                    s.support += 0.5;
+                    s.unity += 5;
+                    msg = `全国街頭演説と草の根集会で地方組織を強化！支持率 +0.5%、結束 +5%、個人献金 +${fundBack}億円！`;
+                } else if (cmd.id === "sns_campaign") {
+                    s.support += 0.6;
+                    s.momentum += 9;
+                    msg = `ネット生討論とショート動画がバズり、若年層・無党派層へ浸透！支持率 +0.6%、勢い +9%！`;
+                }
+
+                this.clampStats();
+                this.addLog(`${cmd.icon} ${cmd.name}`, msg, "success");
+                document.getElementById("modal-strategy").classList.add("hidden");
+                this.updateUI();
+                this.showActionResultPopup("今月の戦略実行完了", `${cmd.icon} ${cmd.name}`, msg);
+            }
+
+            openPartyNegotiationModal(cost) {
+                const s = this.state;
+                const modal = document.getElementById("modal-action");
+                document.getElementById("action-modal-title").textContent = "🤝 他野党との個別交渉・選挙区調整／新党合流";
+                document.getElementById("action-modal-subtitle").textContent = `消費戦略: 1回 ／ 資金: ${cost}億円（友好75%以上で新党合流が可能）`;
+                const body = document.getElementById("action-modal-body");
+                body.innerHTML = "";
+
+                const activeParties = s.otherParties.filter(p => !p.merged);
+                if (activeParties.length === 0) {
+                    body.innerHTML = `<p class="text-sm font-bold text-slate-600 p-4">合流可能な他野党はすべて結集済みです！</p>`;
+                    modal.classList.remove("hidden");
+                    return;
+                }
+
+                activeParties.forEach(op => {
+                    const canMerge = op.relation >= 75;
+                    const card = document.createElement("div");
+                    card.className = "p-4 bg-white border-2 border-slate-200 rounded-2xl space-y-2.5 shadow-sm";
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full" style="background-color:${op.color};"></span>
+                                <span class="text-sm font-black text-slate-900">${op.name}</span>
+                                <span class="text-xs font-bold text-slate-500">（衆${op.seats}・参${op.upperSeats}）</span>
+                            </div>
+                            <span class="text-xs font-black ${canMerge ? "text-emerald-600" : "text-sky-700"}">友好度 ${op.relation}%</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <button class="btn-talk flex-1 py-2.5 px-3 bg-sky-600 hover:bg-sky-500 text-white text-xs font-black rounded-xl cursor-pointer">
+                                🤝 幹部会談・選挙区調整（友好UP）
+                            </button>
+                            ${canMerge ? `
+                            <button class="btn-merge flex-1 py-2.5 px-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-90 text-white text-xs font-black rounded-xl cursor-pointer">
+                                ✨ 新党合流を結成する！
+                            </button>` : ""}
+                        </div>
+                    `;
+                    card.querySelector(".btn-talk").onclick = () => {
+                        this.saveSnapshot();
+                        s.ap -= 1;
+                        s.funds = Number((s.funds - cost).toFixed(1));
+                        const kokutai = this.getExecutiveMember("kokutai");
+                        const bonus = (s.leader.specialty === "diet" || (kokutai && kokutai.specialty === "diet")) ? 18 : 13;
+                        op.relation = Math.min(100, op.relation + bonus);
+                        const msg = `${op.name}幹部と極秘会談を行い、選挙区調整と政策連携で合意！友好度が ${op.relation}% に上昇しました！`;
+                        this.addLog(`🤝 ${op.name}と幹部会談`, msg, "success");
+                        modal.classList.add("hidden");
+                        this.updateUI();
+                        this.showActionResultPopup("野党間トップ会談", `🤝 ${op.name}との連携強化`, msg);
+                    };
+                    if (canMerge) {
+                        card.querySelector(".btn-merge").onclick = () => {
+                            this.openMergeNewPartyForm(op, cost);
+                        };
+                    }
+                    body.appendChild(card);
+                });
+
+                modal.classList.remove("hidden");
+            }
+
+            openMergeNewPartyForm(op, cost) {
+                const s = this.state;
+                const body = document.getElementById("action-modal-body");
+                document.getElementById("action-modal-title").textContent = `✨ ${op.name}との歴史的新党合流`;
+                document.getElementById("action-modal-subtitle").textContent = `衆院+${op.seats}議席・参院+${op.upperSeats}議席が合流します`;
+                body.innerHTML = `
+                    <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl space-y-3">
+                        <div class="text-xs font-black text-emerald-900">新党の党名を入力してください（そのまま維持も可）</div>
+                        <input id="input-new-party-name" type="text" value="${s.partyName}" class="w-full p-3 rounded-xl border-2 border-emerald-400 bg-white text-sm font-black text-slate-900" />
+                        <button id="btn-exec-merge" class="w-full py-3.5 px-4 bg-gradient-to-r from-emerald-600 to-sky-600 text-white text-sm font-black rounded-xl shadow cursor-pointer">
+                            🏛️ 合流協定に調印・新党結成！
+                        </button>
+                    </div>
+                `;
+                document.getElementById("btn-exec-merge").onclick = () => {
+                    const newName = (document.getElementById("input-new-party-name").value || "").trim() || s.partyName;
+                    this.saveSnapshot();
+                    s.ap -= 1;
+                    s.funds = Number((s.funds - cost).toFixed(1));
+                    s.partyName = newName;
+                    s.actualSeats += op.seats;
+                    s.upperSeats += op.upperSeats;
+                    op.merged = true;
+                    s.support = Number((s.support + 1.5).toFixed(1));
+                    s.momentum += 12;
+                    s.unity -= 5;
+                    this.clampStats();
+                    const msg = `${op.name}と合流し、新党『${newName}』を結成！衆院${s.actualSeats}議席・参院${s.upperSeats}議席の一大勢力が誕生しました！`;
+                    this.addLog(`✨ 新党『${newName}』結成！`, msg, "success");
+                    document.getElementById("modal-action").classList.add("hidden");
+                    this.updateUI();
+                    this.showActionResultPopup("歴史的野党合流", `✨ 新党『${newName}』結成！`, msg);
+                };
+            }
+
+            openRecruitMpModal(cost) {
+                const s = this.state;
+                const modal = document.getElementById("modal-action");
+                document.getElementById("action-modal-title").textContent = "🧲 実在議員の引き抜き・入党工作";
+                document.getElementById("action-modal-subtitle").textContent = `消費戦略: 1回 ／ 資金: ${cost}億円（入党後は代表選・執行部人事にも起用可能）`;
+                const body = document.getElementById("action-modal-body");
+                body.innerHTML = "";
+
+                if (!s.recruitPool || s.recruitPool.length === 0) {
+                    body.innerHTML = `<p class="text-sm font-bold text-slate-600 p-4">現在接触可能な無所属・他党の有力議員はすべて入党済みです！</p>`;
+                    modal.classList.remove("hidden");
+                    return;
+                }
+
+                s.recruitPool.forEach((mp, idx) => {
+                    const card = document.createElement("div");
+                    card.className = "p-4 bg-white border-2 border-slate-200 rounded-2xl space-y-2 shadow-sm";
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-sm font-black text-slate-900">${mp.name}</span>
+                                <span class="text-xs font-bold text-slate-500 ml-1">（${mp.fromParty}）</span>
+                            </div>
+                            <span class="text-xs font-black text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-lg">${mp.skill}</span>
+                        </div>
+                        <p class="text-xs text-slate-600">${mp.desc}</p>
+                        <button class="w-full py-2.5 px-3 bg-sky-600 hover:bg-sky-500 text-white text-xs font-black rounded-xl cursor-pointer">
+                            🧲 入党を要請する（衆院+${mp.seats} / 参院+${mp.upperSeats}）
+                        </button>
+                    `;
+                    card.querySelector("button").onclick = () => {
+                        this.saveSnapshot();
+                        s.ap -= 1;
+                        s.funds = Number((s.funds - cost).toFixed(1));
+                        s.actualSeats += mp.seats;
+                        s.upperSeats += mp.upperSeats;
+                        s.support = Number((s.support + 0.5).toFixed(1));
+                        s.momentum += 5;
+                        s.recruitPool.splice(idx, 1);
+                        s.recruitedPoliticians.push({
+                            id: mp.id,
+                            name: mp.name,
+                            title: `移籍入党・${mp.skill}`,
+                            specialty: "election",
+                            specialtyLabel: "選挙・発信◎",
+                            skillName: mp.skill,
+                            skillDesc: mp.desc
+                        });
+                        this.clampStats();
+                        const msg = `${mp.name}氏（${mp.fromParty}）の入党が正式決定！現有議席が増加し、執行部人事や代表選でも起用可能になりました！`;
+                        this.addLog(`🧲 ${mp.name}氏が入党！`, msg, "success");
+                        modal.classList.add("hidden");
+                        this.updateUI();
+                        this.showActionResultPopup("電撃入党会見", `🧲 ${mp.name}氏 わが党へ入党！`, msg);
+                    };
+                    body.appendChild(card);
+                });
+
+                modal.classList.remove("hidden");
+            }
+
+            openMemberBillModal(cost) {
+                const s = this.state;
+                const modal = document.getElementById("modal-action");
+                document.getElementById("action-modal-title").textContent = "📜 議員立法の提出スタイル選択";
+                document.getElementById("action-modal-subtitle").textContent = `消費戦略: 1回 ／ 資金: ${cost}億円`;
+                const body = document.getElementById("action-modal-body");
+                body.innerHTML = `
+                    <button id="bill-solo" class="w-full text-left p-4 bg-white hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-500 rounded-2xl space-y-1 cursor-pointer">
+                        <div class="text-sm font-black text-slate-900">① わが党単独で看板法案をスピード提出</div>
+                        <p class="text-xs text-slate-600">党の独自カラーと政策立案力を強くアピール（支持率+0.9%・勢い+6%）</p>
+                    </button>
+                    <button id="bill-joint" class="w-full text-left p-4 bg-white hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-500 rounded-2xl space-y-1 cursor-pointer">
+                        <div class="text-sm font-black text-slate-900">② 他野党と共同提出して野党結集を演出</div>
+                        <p class="text-xs text-slate-600">他野党との友好度が一斉上昇（全野党友好+8%・支持率+0.5%）</p>
+                    </button>
+                `;
+                document.getElementById("bill-solo").onclick = () => {
+                    this.saveSnapshot();
+                    s.ap -= 1;
+                    s.funds = Number((s.funds - cost).toFixed(1));
+                    s.support += 0.9;
+                    s.momentum += 6;
+                    this.clampStats();
+                    const msg = "独自議員立法を単独提出し、メディアで「対案を示す野党第一党」と大きく報じられました！";
+                    this.addLog("📜 独自議員立法を提出", msg, "success");
+                    modal.classList.add("hidden");
+                    this.updateUI();
+                    this.showActionResultPopup("国会・議員立法提出", "📜 独自看板法案を単独提出！", msg);
+                };
+                document.getElementById("bill-joint").onclick = () => {
+                    this.saveSnapshot();
+                    s.ap -= 1;
+                    s.funds = Number((s.funds - cost).toFixed(1));
+                    s.support += 0.5;
+                    s.otherParties.forEach(p => { if (!p.merged) p.relation = Math.min(100, p.relation + 8); });
+                    this.clampStats();
+                    const msg = "野党各党と共同で生活支援法案を提出！他野党との友好度が大きく向上しました！";
+                    this.addLog("📜 野党共同で議員立法を提出", msg, "success");
+                    modal.classList.add("hidden");
+                    this.updateUI();
+                    this.showActionResultPopup("野党共同・法案提出", "📜 他野党と共同法案を提出！", msg);
+                };
+                modal.classList.remove("hidden");
+            }
+
+            showActionResultPopup(tag, title, desc) {
+                const s = this.state;
+                document.getElementById("action-result-card").style.borderColor = s.partyColor;
+                document.getElementById("action-result-top-bar").style.backgroundColor = s.partyColor;
+                const badge = document.getElementById("action-result-party-badge");
+                badge.textContent = s.partyName;
+                badge.style.backgroundColor = s.partyColor;
+
+                document.getElementById("action-result-leader-badge").textContent = `代表：${s.leader.name}`;
+                document.getElementById("action-result-date").textContent = `${this.getCurrentDateLabel()}（${s.turn}ヶ月目）`;
+                document.getElementById("action-result-tag").textContent = tag;
+                document.getElementById("action-result-title").textContent = title;
+                document.getElementById("action-result-desc").textContent = desc;
+
+                document.getElementById("ar-stat-lower").textContent = `${s.actualSeats}議席`;
+                document.getElementById("ar-stat-est").textContent = `${this.calculateEstimatedSeats()}議席`;
+                document.getElementById("ar-stat-support").textContent = `${s.support}%`;
+                document.getElementById("ar-stat-unity").textContent = `${s.unity}%`;
+
+                document.getElementById("modal-action-result").classList.remove("hidden");
+            }
+
+            generateResultCanvas() {
+                const s = this.state;
+                const canvas = document.getElementById("share-result-canvas");
+                const ctx = canvas.getContext("2d");
+
+                ctx.fillStyle = "#f8fafc";
+                ctx.fillRect(0, 0, 1200, 675);
+
+                // 上部政党カラー帯
+                ctx.fillStyle = s.partyColor;
+                ctx.fillRect(0, 0, 1200, 28);
+
+                // 外枠
+                ctx.strokeStyle = s.partyColor;
+                ctx.lineWidth = 8;
+                ctx.strokeRect(24, 44, 1152, 607);
+
+                // タイトル・日付
+                ctx.fillStyle = "#0f172a";
+                ctx.font = "900 32px 'Noto Sans JP', sans-serif";
+                ctx.fillText("逆転の永田町 〜政権奪還作戦〜 開票速報", 60, 108);
+
+                ctx.fillStyle = "#475569";
+                ctx.font = "700 24px 'Noto Sans JP', sans-serif";
+                ctx.fillText(`${this.getCurrentDateLabel()} ｜ 難易度：${s.difficulty.name}`, 60, 152);
+
+                // 結果見出し
+                const resTitle = document.getElementById("election-title").textContent;
+                ctx.fillStyle = s.partyColor;
+                ctx.font = "900 42px 'Noto Sans JP', sans-serif";
+                ctx.fillText(resTitle.slice(0, 26), 60, 225);
+
+                // 政党・代表名
+                ctx.fillStyle = "#1e293b";
+                ctx.font = "700 28px 'Noto Sans JP', sans-serif";
+                ctx.fillText(`政党：${s.partyName} ／ 代表：${s.leader.name}`, 60, 280);
+
+                // 獲得議席スコア
+                const mySeatsTxt = document.getElementById("res-my-seats").textContent;
+                const rulSeatsTxt = document.getElementById("res-ruling-seats").textContent;
+                ctx.fillStyle = "#0f172a";
+                ctx.font = "900 54px 'Noto Sans JP', sans-serif";
+                ctx.fillText(`わが党：${mySeatsTxt}`, 60, 365);
+
+                ctx.fillStyle = "#e11d48";
+                ctx.font = "900 36px 'Noto Sans JP', sans-serif";
+                ctx.fillText(`与党勢力：${rulSeatsTxt}議席`, 760, 365);
+
+                // 議席バー
+                ctx.fillStyle = "#e2e8f0";
+                ctx.fillRect(60, 395, 1080, 36);
+                const ratio = Math.min(1, s.actualSeats / 465);
+                ctx.fillStyle = s.partyColor;
+                ctx.fillRect(60, 395, Math.round(1080 * ratio), 36);
+
+                // 過半数黒線
+                ctx.fillStyle = "#0f172a";
+                ctx.fillRect(60 + 540 - 2, 387, 4, 52);
+
+                // 評価ランク
+                const rankTxt = document.getElementById("election-rank").textContent;
+                ctx.fillStyle = "#d97706";
+                ctx.font = "900 30px 'Noto Sans JP', sans-serif";
+                ctx.fillText(rankTxt, 60, 495);
+
+                // 下部ステータス＆ハッシュタグ
+                ctx.fillStyle = "#334155";
+                ctx.font = "700 24px 'Noto Sans JP', sans-serif";
+                ctx.fillText(`政党支持率 ${s.support}% ｜ 党内結束度 ${s.unity}% ｜ 参院現有 ${s.upperSeats}議席`, 60, 565);
+
+                ctx.fillStyle = "#0284c7";
+                ctx.font = "900 24px 'Noto Sans JP', sans-serif";
+                ctx.fillText("#逆転の永田町 #政権奪還作戦", 780, 615);
+
+                return canvas;
+            }
+
+            async handleResultShare(platform) {
+                const s = this.state;
+                const canvas = this.generateResultCanvas();
+                const resTitle = document.getElementById("election-title").textContent;
+                const rankTxt = document.getElementById("election-rank").textContent;
+                const shareText = `【逆転の永田町 〜政権奪還作戦〜】\n${s.partyName}（代表：${s.leader.name}）で挑戦！\n結果：${resTitle}\n${rankTxt}（衆院${s.actualSeats}議席／支持率${s.support}%）\n#逆転の永田町 #政権奪還作戦`;
+                const toast = document.getElementById("share-status-toast");
+
+                const downloadPng = () => {
+                    const link = document.createElement("a");
+                    link.download = `nagatacho_result_${s.partyName}.png`;
+                    link.href = canvas.toDataURL("image/png");
+                    link.click();
+                };
+
+                if (platform === "instagram") {
+                    downloadPng();
+                    toast.textContent = "✅ インスタグラム投稿用リザルト画像（PNG）を保存しました！";
+                    toast.classList.remove("hidden");
+                } else if (platform === "x") {
+                    downloadPng();
+                    const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+                    window.open(xUrl, "_blank", "noopener,noreferrer");
+                    toast.textContent = "✅ リザルト画像を保存し、X（Twitter）投稿画面を開きました！";
+                    toast.classList.remove("hidden");
+                } else if (platform === "native") {
+                    canvas.toBlob(async (blob) => {
+                        if (navigator.share && blob) {
+                            try {
+                                const file = new File([blob], "nagatacho_result.png", { type: "image/png" });
+                                await navigator.share({ title: "逆転の永田町", text: shareText, files: [file] });
+                                return;
+                            } catch (e) {}
+                        }
+                        downloadPng();
+                        toast.textContent = "✅ リザルト画像を端末に保存しました！";
+                        toast.classList.remove("hidden");
+                    }, "image/png");
+                }
+            }
+
+            triggerRandomEvent() {
+                const s = this.state;
+                // 30%で内閣提出法案、70%でランダム政局・不祥事・SNS炎上イベント
+                if (Math.random() < 0.30) {
+                    const bill = CABINET_BILLS_EVENTS[Math.floor(Math.random() * CABINET_BILLS_EVENTS.length)];
+                    this.showEventModal(bill);
+                    return;
+                }
+
+                let pool = [...RANDOM_EVENTS_DATA];
+                if (s.scenarioId === "chudo_2026") {
+                    // 2026年中道シナリオはSNS批判イベントの重みを2倍に
+                    const snsEvents = RANDOM_EVENTS_DATA.filter(e => e.type === "sns_backlash_26");
+                    pool = pool.concat(snsEvents, snsEvents);
+                } else {
+                    pool = pool.filter(e => e.type !== "sns_backlash_26");
+                }
+
+                // 党勢が伸びていて後半戦なら自民党からの連立打診イベントを候補に追加
+                if (s.turn >= 20 && (s.actualSeats >= 85 || s.support >= 13.0) && Math.random() < 0.25) {
+                    this.showCoalitionOfferModal();
+                    return;
+                }
+
+                const ev = pool[Math.floor(Math.random() * pool.length)];
+                this.showEventModal(ev);
+            }
+
+            showCoalitionOfferModal() {
+                const s = this.state;
+                const rulingName = s.rulingParties[0] ? s.rulingParties[0].name : "自由民主党";
+                const ev = {
+                    badge: "極秘トップ会談・連立打診",
+                    title: `${rulingName}首脳から極秘の「連立政権・大連立」申し出！`,
+                    desc: `${s.partyName}の躍進により単独過半数割れを恐れる${rulingName}首脳から、「副総理および重要閣僚3ポストを提供する。ともに連立政権を担わないか」と極秘打診が届きました！`,
+                    choices: [
+                        {
+                            text: "連立打診を受諾し、連立与党入りして政権参画を果たす（特殊エンディング）",
+                            effect: (st) => {
+                                setTimeout(() => this.showCoalitionEnding(), 200);
+                                return `${rulingName}との連立合意書に調印！野党から一転して連立与党入りを果たしました！`;
+                            }
+                        },
+                        {
+                            text: "連立の誘いを断固拒否し、野党単独での政権交代を貫く（支持率・勢い大幅UP）",
+                            effect: (st) => {
+                                st.support += 1.8;
+                                st.momentum += 14;
+                                st.unity += 8;
+                                return "「ポスト目当ての連立には応じない」と宣言し、無党派層の熱狂的な支持を獲得しました！";
+                            }
+                        },
+                        {
+                            text: "連立は見送りつつ、重要政策のみの「部分連合（政策協議）」を結ぶ",
+                            effect: (st) => {
+                                st.support += 0.9;
+                                st.funds += 1.5;
+                                return "閣外協力・政策協議路線を選択し、看板政策の実現に道を開きました。";
+                            }
+                        }
+                    ]
+                };
+                this.showEventModal(ev);
+            }
+
+            showCoalitionEnding() {
+                const s = this.state;
+                const modal = document.getElementById("modal-election");
+                document.getElementById("election-nomination-panel").classList.add("hidden");
+                document.getElementById("election-result-panel").classList.remove("hidden");
+
+                document.getElementById("election-badge").textContent = "特殊エンディング・大連立政権樹立";
+                document.getElementById("election-title").textContent = "連立与党入り・副総理就任！";
+                document.getElementById("election-subtitle").textContent = `${this.getCurrentDateLabel()} 連立政権発足`;
+                document.getElementById("res-party-name").textContent = `${s.partyName} 連立参画議席`;
+                document.getElementById("res-my-seats").textContent = s.actualSeats;
+                document.getElementById("res-ruling-seats").textContent = s.rulingSeats;
+
+                const myPct = Math.round((s.actualSeats / 465) * 100);
+                const rulPct = Math.round((s.rulingSeats / 465) * 100);
+                document.getElementById("res-bar-my").style.width = `${myPct}%`;
+                document.getElementById("res-bar-ruling").style.width = `${rulPct}%`;
+                document.getElementById("res-bar-other").style.width = `${Math.max(0, 100 - myPct - rulPct)}%`;
+
+                document.getElementById("election-rank").textContent = "判定ランク：S（現実路線の連立政権樹立）";
+                document.getElementById("election-comment").textContent = `惨敗した野党第一党から見事な交渉力で連立政権入りを果たし、${s.leader.name}代表が副総理に就任しました！政策実現の扉を開いた歴史的決断です。`;
+                document.getElementById("btn-election-continue").classList.add("hidden");
+                modal.classList.remove("hidden");
+            }
+
+            showEventModal(ev) {
+                const modal = document.getElementById("modal-event");
+                document.getElementById("event-badge").textContent = ev.badge;
+                document.getElementById("event-date").textContent = this.getCurrentDateLabel();
+                document.getElementById("event-title").textContent = ev.title;
+                document.getElementById("event-desc").textContent = ev.desc;
+
+                const choicesBox = document.getElementById("event-choices");
+                choicesBox.innerHTML = "";
+                ev.choices.forEach(ch => {
+                    const btn = document.createElement("button");
+                    btn.className = "w-full text-left p-4 rounded-2xl bg-white hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-500 text-sm sm:text-base font-black text-slate-900 transition cursor-pointer shadow-sm";
+                    btn.textContent = `▶ ${ch.text}`;
+                    btn.onclick = () => {
+                        const resultMsg = ch.effect(this.state);
+                        this.clampStats();
+                        this.addLog(ev.badge, `${ev.title} → ${resultMsg}`, "info");
+                        modal.classList.add("hidden");
+                        this.updateUI();
+                        this.showActionResultPopup(ev.badge, ev.title, resultMsg);
+                    };
+                    choicesBox.appendChild(btn);
+                });
+
+                modal.classList.remove("hidden");
+            }
+
+            triggerElection(type, customLabel = null) {
+                const s = this.state;
+                const sc = SCENARIOS_DATA.find(item => item.id === s.scenarioId);
+                const modal = document.getElementById("modal-election");
+                const nomPanel = document.getElementById("election-nomination-panel");
+                const resPanel = document.getElementById("election-result-panel");
+
+                const typeLabel = customLabel || (type === "upper"
+                    ? "参議院議員通常選挙（3年任期サイクル）"
+                    : type === "local"
+                    ? "統一地方選挙（4年任期サイクル）"
+                    : "衆議院議員総選挙・最終決戦");
+
+                document.getElementById("election-badge").textContent = `${typeLabel} 公示`;
+                document.getElementById("election-title").textContent = `${this.getCurrentDateLabel()} 運命の選挙戦`;
+                document.getElementById("election-subtitle").textContent = "重点5選挙区の候補者擁立を決定してください";
+
+                nomPanel.classList.remove("hidden");
+                resPanel.classList.add("hidden");
+
+                const list = document.getElementById("nomination-districts-list");
+                list.innerHTML = "";
+                this.currentNominationSelections = sc.districtNominees.map(() => 0);
+
+                sc.districtNominees.forEach((d, idx) => {
+                    const card = document.createElement("div");
+                    card.className = "p-3.5 bg-white border border-slate-200 rounded-2xl space-y-2 shadow-sm";
+                    card.innerHTML = `
+                        <div class="text-xs font-black text-sky-800">${d.district}</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <button data-opt="0" class="nom-opt-btn py-2 px-2.5 rounded-xl border-2 border-sky-600 bg-sky-50 text-left text-[11px] font-bold text-slate-900 cursor-pointer">
+                                <div class="text-[10px] text-sky-700 font-black">① 党公認独自</div>
+                                <div>${d.regular}</div>
+                            </button>
+                            <button data-opt="1" class="nom-opt-btn py-2 px-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left text-[11px] font-bold text-slate-700 cursor-pointer">
+                                <div class="text-[10px] text-emerald-700 font-black">② 野党統一候補</div>
+                                <div>${d.united}</div>
+                            </button>
+                            <button data-opt="2" class="nom-opt-btn py-2 px-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left text-[11px] font-bold text-slate-700 cursor-pointer">
+                                <div class="text-[10px] text-amber-700 font-black">③ 目玉・転出擁立</div>
+                                <div>${d.star}</div>
+                            </button>
+                        </div>
+                    `;
+                    const optBtns = card.querySelectorAll(".nom-opt-btn");
+                    optBtns.forEach(b => {
+                        b.onclick = () => {
+                            const optIdx = Number(b.getAttribute("data-opt"));
+                            this.currentNominationSelections[idx] = optIdx;
+                            optBtns.forEach(ob => {
+                                ob.className = "nom-opt-btn py-2 px-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-left text-[11px] font-bold text-slate-700 cursor-pointer";
+                            });
+                            b.className = "nom-opt-btn py-2 px-2.5 rounded-xl border-2 border-sky-600 bg-sky-50 text-left text-[11px] font-bold text-slate-900 cursor-pointer";
+                        };
+                    });
+                    list.appendChild(card);
+                });
+
+                document.getElementById("btn-skip-nomination").onclick = () => {
+                    this.currentNominationSelections = sc.districtNominees.map(() => (this.getAvgRelation() >= 60 ? 1 : 0));
+                    this.resolveElectionResults(type);
+                };
+
+                document.getElementById("btn-confirm-nomination").onclick = () => {
+                    this.resolveElectionResults(type);
+                };
+
+                modal.classList.remove("hidden");
+            }
+
+            resolveElectionResults(type) {
+                const s = this.state;
+                document.getElementById("election-nomination-panel").classList.add("hidden");
+                document.getElementById("election-result-panel").classList.remove("hidden");
+
+                // 擁立ボーナス計算
+                let nomBonus = 0;
+                this.currentNominationSelections.forEach(opt => {
+                    if (opt === 0) nomBonus += 2;
+                    if (opt === 1) nomBonus += (this.getAvgRelation() >= 55 ? 5 : 1);
+                    if (opt === 2) nomBonus += (s.funds >= 1.0 ? 4 : 2);
+                });
+
+                const continueBtn = document.getElementById("btn-election-continue");
+
+                if (type === "upper") {
+                    // 参院選結果（3年任期サイクル更新：+36ヶ月）
+                    s.nextUpperElectionTurn += 36;
+                    const newUpper = Math.max(8, Math.min(130, Math.round(s.upperSeats * 0.8 + s.support * 1.8 + nomBonus * 0.6)));
+                    const diff = newUpper - s.upperSeats;
+                    s.upperSeats = newUpper;
+                    s.rulingUpperSeats = Math.max(95, Math.min(165, 155 - Math.round(diff * 0.7)));
+                    s.support = Number((s.support + (diff > 0 ? 1.0 : -0.5)).toFixed(1));
+                    this.clampStats();
+
+                    document.getElementById("election-badge").textContent = "参議院議員通常選挙 開票速報";
+                    document.getElementById("election-title").textContent = diff >= 0 ? "参院選・改選議席を上積み！" : "参院選・厳しい審判";
+                    document.getElementById("election-subtitle").textContent = `参議院 獲得議席結果（次回参院選は36ヶ月後）`;
+                    document.getElementById("res-party-name").textContent = `${s.partyName} 参院議席`;
+                    document.getElementById("res-my-seats").textContent = `${s.upperSeats} / 248`;
+                    document.getElementById("res-ruling-seats").textContent = `${s.rulingUpperSeats}`;
+
+                    const myPct = Math.round((s.upperSeats / 248) * 100);
+                    const rulPct = Math.round((s.rulingUpperSeats / 248) * 100);
+                    document.getElementById("res-bar-my").style.width = `${myPct}%`;
+                    document.getElementById("res-bar-ruling").style.width = `${rulPct}%`;
+                    document.getElementById("res-bar-other").style.width = `${Math.max(0, 100 - myPct - rulPct)}%`;
+
+                    document.getElementById("election-rank").textContent = diff >= 8 ? "判定：参院躍進・与党過半数脅かす！" : diff >= 0 ? "判定：堅調に議席維持" : "判定：苦戦・党勢立て直し急務";
+                    document.getElementById("election-comment").textContent = `参院選の結果、わが党は参議院${s.upperSeats}議席（前回比 ${diff >= 0 ? '+' : ''}${diff}）となりました。この勢いを最終決戦の衆院選へ繋げましょう！`;
+                    this.addLog("参院選開票結果", `参議院議員通常選挙で${s.upperSeats}議席（前回比 ${diff >= 0 ? '+' : ''}${diff}）を獲得しました！`, diff >= 0 ? "success" : "danger");
+
+                    continueBtn.classList.remove("hidden");
+                    continueBtn.onclick = () => {
+                        document.getElementById("modal-election").classList.add("hidden");
+                        this.updateUI();
+                    };
+                } else if (type === "local") {
+                    // 統一地方選結果（4年任期サイクル更新：+48ヶ月）
+                    s.nextLocalElectionTurn += 48;
+                    const localScore = Math.round(s.support * 3 + s.unity * 0.4 + nomBonus * 2);
+                    const win = localScore >= 48;
+                    s.support = Number((s.support + (win ? 1.1 : -0.4)).toFixed(1));
+                    s.funds = Number((s.funds + (win ? 2.0 : 0.5)).toFixed(1));
+                    s.unity += win ? 8 : -4;
+                    this.clampStats();
+
+                    document.getElementById("election-badge").textContent = "統一地方選挙 開票速報";
+                    document.getElementById("election-title").textContent = win ? "統一地方選・地方議員が大幅増！" : "統一地方選・地方基盤に課題";
+                    document.getElementById("election-subtitle").textContent = "知事選・道府県議選・政令市議選 総合結果";
+                    document.getElementById("res-party-name").textContent = `${s.partyName} 地方議席指数`;
+                    document.getElementById("res-my-seats").textContent = `${localScore} pt`;
+                    document.getElementById("res-ruling-seats").textContent = `${s.rulingSeats}`;
+
+                    document.getElementById("res-bar-my").style.width = `${Math.min(60, localScore)}%`;
+                    document.getElementById("res-bar-ruling").style.width = `30%`;
+                    document.getElementById("res-bar-other").style.width = `${Math.max(10, 70 - Math.min(60, localScore))}%`;
+
+                    document.getElementById("election-rank").textContent = win ? "判定：地方から政権交代への足がかり！" : "判定：組織戦の強化が必要";
+                    document.getElementById("election-comment").textContent = win
+                        ? `全国自治体選挙で新人・現職が相次いで当選！地方組織の足腰が強化され、政党支持率と資金が上昇しました。`
+                        : `都市部では健闘したものの地方区で与党の組織票に競り負けました。次の国政選挙へ巻き返しを図りましょう。`;
+                    this.addLog("統一地方選結果", win ? "統一地方選挙で勝利し、地方組織基盤と支持率が大きく向上しました！" : "統一地方選挙は接戦の末に惜敗。地方組織の立て直しが急務です。", win ? "success" : "normal");
+
+                    continueBtn.classList.remove("hidden");
+                    continueBtn.onclick = () => {
+                        document.getElementById("modal-election").classList.add("hidden");
+                        this.updateUI();
+                    };
+                } else {
+                    // 衆議院議員総選挙（勝敗に関わらず次の4年＝48ヶ月サイクルへ続行可能）
+                    const est = this.calculateEstimatedSeats();
+                    const finalSeats = Math.max(20, Math.min(320, est + nomBonus));
+                    const prevSeats = s.actualSeats;
+                    s.actualSeats = finalSeats;
+                    const otherSeats = s.otherParties.filter(p => !p.merged).reduce((a, b) => a + b.seats, 0);
+                    const finalRuling = Math.max(110, 465 - finalSeats - otherSeats - 12);
+                    s.rulingSeats = finalRuling;
+
+                    document.getElementById("election-badge").textContent = "衆議院議員総選挙 開票速報";
+                    document.getElementById("election-subtitle").textContent = `全465議席 確定結果（公示前 ${prevSeats}議席 → 確定 ${finalSeats}議席）`;
+                    document.getElementById("res-party-name").textContent = `${s.partyName} 確定獲得議席`;
+                    document.getElementById("res-my-seats").textContent = finalSeats;
+                    document.getElementById("res-ruling-seats").textContent = finalRuling;
+
+                    const myPct = Math.round((finalSeats / 465) * 100);
+                    const rulPct = Math.round((finalRuling / 465) * 100);
+                    document.getElementById("res-bar-my").style.width = `${myPct}%`;
+                    document.getElementById("res-bar-ruling").style.width = `${rulPct}%`;
+                    document.getElementById("res-bar-other").style.width = `${Math.max(0, 100 - myPct - rulPct)}%`;
+
+                    let verdictLog = "";
+                    if (finalSeats >= 233) {
+                        document.getElementById("election-title").textContent = `🎉 歴史的政権交代！${s.leader.name}内閣誕生へ！`;
+                        document.getElementById("election-rank").textContent = "最終評価：SS（単独過半数奪還・政権交代達成！）";
+                        document.getElementById("election-comment").textContent = `大敗のどん底から立ち上がり、ついに単独過半数233議席を突破する${finalSeats}議席を獲得！奇跡の政権交代を達成しました！（さらに次の4年サイクルへ続行して盤石な政権を目指すことも可能です）`;
+                        verdictLog = `衆院選で単独過半数${finalSeats}議席を獲得し、歴史的政権交代を達成しました！`;
+                        continueBtn.textContent = "▶ 政権樹立後・次の4年サイクルへ続行";
+                    } else if (finalSeats + otherSeats >= 233 && finalSeats > finalRuling) {
+                        document.getElementById("election-title").textContent = "🎊 比較第一党躍進・野党連立政権樹立！";
+                        document.getElementById("election-rank").textContent = "最終評価：S（与党過半数割れ・野党連立で政権奪還！）";
+                        document.getElementById("election-comment").textContent = `${finalSeats}議席を獲得して衆議院第一党に躍進！他野党との連立合意により過半数を制し、見事政権交代を成し遂げました！`;
+                        verdictLog = `衆院選で比較第一党（${finalSeats}議席）に躍進し、野党連立政権を樹立しました！`;
+                        continueBtn.textContent = "▶ 連立政権発足後・次の4年サイクルへ続行";
+                    } else if (finalSeats >= 130) {
+                        document.getElementById("election-title").textContent = "大躍進！与党を脅かす二大政党復活";
+                        document.getElementById("election-rank").textContent = "判定：A（議席倍増の大躍進・次期衆院選へ継続可）";
+                        document.getElementById("election-comment").textContent = `政権交代（233議席）にはあと一歩届きませんでしたが、${finalSeats}議席へと大躍進！この議席をベースに次の4年後の衆院選へ挑戦を続けられます。`;
+                        verdictLog = `衆院選で${finalSeats}議席へ大躍進！政権交代まであと一歩に迫り、次期衆院選へ向けた戦いを継続します。`;
+                        continueBtn.textContent = "▶ この議席を引き継ぎ次の4年（次期衆院選）へ続行！";
+                    } else {
+                        document.getElementById("election-title").textContent = "厚い与党の壁・政権奪還ならず";
+                        document.getElementById("election-rank").textContent = "判定：B（野党再建継続・次期衆院選へリベンジ可）";
+                        document.getElementById("election-comment").textContent = `獲得議席は${finalSeats}議席にとどまり、与党の壁を打ち破るには至りませんでした。現在の議席・党勢を引き継いで、さらに4年後の次期衆院選へリベンジを続けることができます！`;
+                        verdictLog = `衆院選は${finalSeats}議席で惜敗。現在の勢力を引き継ぎ、次期衆院選での政権奪還へ再挑戦します！`;
+                        continueBtn.textContent = "▶ 悔しさをバネに次の4年（次期衆院選）へ続行！";
+                    }
+                    // 次の4年サイクル（この衆院選から+48ヶ月後）へ再設定
+                    s.turnsSinceLowerElection = 0;
+                    s.maxTurns = s.turn + 48;
+                    continueBtn.classList.remove("hidden");
+                    continueBtn.onclick = () => {
+                        this.addLog("新任期・政局次ステージへ", `${verdictLog}（次期衆院任期満了：${s.maxTurns}ヶ月目／途中の電撃解散あり）`, finalSeats >= 233 ? "success" : "info");
+                        document.getElementById("modal-election").classList.add("hidden");
+                        this.updateUI();
+                    };
+                }
+                this.updateUI();
+            }
+        }
+
+        window.onload = function () {
+            window.game = new NagatachoGame();
+        };
+    </script>
+</body>
+</html>
